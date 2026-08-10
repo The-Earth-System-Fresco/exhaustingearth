@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../vendor/symfony/routing/Loader/schema/routing.schema.json
+locale_redirect:
+    path: /
+    controller: \App\Controller\IndexController::index
+
+# Localized controllers
+controllers:
+    resource: '../src/Controller/'
+    type: attribute
+    prefix: /{_locale}
+    defaults:
+        _locale: '%app.default_locale%'
+    requirements:
+        _locale: '%app.supported_locales_route_requirement%'

@@ -1,0 +1,24 @@
+parameters:
+    app.default_locale: 'en'
+    app.supported_locales: ['en', 'fr', 'de', 'it', 'es', 'pt', 'ja', 'zh', 'fil', 'cs']
+    app.supported_locales_route_requirement: 'en|fr|de|it|es|pt|ja|zh|fil|cs'
+    # ----
+    escaped_default_share_text: 'Exhausting Earth - %globals_website_subtitle%'
+    globals_website_subtitle: 'Estimating the status of Earth, pollution and resource depletion.'
+    globals_website_title_suffix: ' | Exhausting Earth'
+    globals_website_url: 'https://exhaudting.earth'
+    globals_website_name: 'Exhausting Earth'
+    globals_website_description: 'Estimating the status of Earth, pollution and resource depletion.'
+    globals_facebook_app_id: '160828815182734'
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/DependencyInjection/'
+            - '../src/Entity/'
+            - '../src/Kernel.php'

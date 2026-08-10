@@ -1,0 +1,235 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@reference "tailwindcss";
+
+@source "../../templates";
+@source "../../assets";
+
+@font-face {
+    font-family: 'Commissionner';
+    src: url('../fonts/commissioner.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'ScienceGothic';
+    src: url('../fonts/sciencegothic.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --theme-black: #02020b;
+    --theme-black-alt: #12121b;
+    --theme-white: #fbfbff;
+    --theme-white-alt: #ffffff;
+    --theme-neutral-light: #e5e7eb;
+    --theme-neutral-medium: #9ca3af;
+    --theme-neutral-dark: #1f2937;
+    --theme-neutral-dark-alt: #111827;
+
+    --theme-red: #f24236;
+    --theme-red-alt: #a32214;
+    --theme-yellow: #F5F749;
+    --theme-yellow-alt: #9a9522;
+    --theme-blue: #2E86AB;
+    --theme-blue-alt: #0e617c;
+}
+
+* {
+    font-family: 'Commissionner', 'Arial', sans-serif;
+}
+
+*, ::before, ::after {
+    border-color: #e5e7eb;
+    border-style: solid;
+    border-width: 0;
+    box-sizing: border-box;
+}
+
+::before, ::after {
+    --tw-content: '';
+}
+
+.clearfix:before, .clearfix:after {
+    content: '';
+    display: table;
+}
+
+.clearfix:after {
+    clear: both;
+}
+
+html {
+    font-optical-sizing: auto;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    height: 100%;
+    overflow-x: hidden;
+    word-break: break-word;
+}
+
+body {
+    background: radial-gradient(circle at center, var(--theme-black) 600px, var(--theme-black-alt) 2500px);
+    color: var(--theme-white);
+    font-style: normal;
+    font-weight: normal;
+    height: 100%;
+    margin: 0;
+    overflow-x: hidden;
+    padding: 0;
+    position: relative;
+    scroll-behavior: smooth;
+    text-rendering: geometricPrecision;
+}
+
+a {
+    color: var(--theme-yellow);
+}
+
+a:hover {
+    color: var(--theme-yellow-alt);
+}
+
+h1, h2, h3, h4, h5, h6,
+.title-h1, .title-h2, .title-h3, .title-h4, .title-h5, .title-h6 {
+    font-family: 'ScienceGothic', 'Arial', sans-serif;
+    font-weight: 600;
+    text-wrap: balance;
+}
+
+span, strong, em {
+    font-family: inherit;
+}
+
+a, tr {
+    transition: all 0.09s ease 0s;
+}
+
+ol, ul, menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+[type="text"],
+[type="email"],
+[type="url"],
+[type="password"],
+[type="number"],
+[type="date"],
+[type="datetime-local"],
+[type="month"],
+[type="search"],
+[type="tel"],
+[type="time"],
+[type="week"],
+[multiple],
+textarea,
+select,
+.dt-search input {
+    background-color: var(--theme-neutral-dark-alt);
+    border-color: var(--theme-neutral-light);
+    border-radius: 0.5rem;
+    border-width: 2px;
+    color: var(--theme-white);
+    display: block;
+    padding: 0.625rem;
+    transition: all 0.2s ease-in-out;
+    width: 100%;
+}
+
+[type="text"]:hover,
+[type="email"]:hover,
+[type="url"]:hover,
+[type="password"]:hover,
+[type="number"]:hover,
+[type="date"]:hover,
+[type="datetime-local"]:hover,
+[type="month"]:hover,
+[type="search"]:hover,
+[type="tel"]:hover,
+[type="time"]:hover,
+[type="week"]:hover,
+[multiple]:hover,
+textarea:hover,
+select:hover,
+.dt-search input:hover {
+    border-color: #60a5fa;
+}
+
+[type="text"]:focus,
+[type="email"]:focus,
+[type="url"]:focus,
+[type="password"]:focus,
+[type="number"]:focus,
+[type="date"]:focus,
+[type="datetime-local"]:focus,
+[type="month"]:focus,
+[type="search"]:focus,
+[type="tel"]:focus,
+[type="time"]:focus,
+[type="week"]:focus,
+[multiple]:focus,
+textarea:focus,
+select:focus,
+.dt-search input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    outline: 2px solid var(--theme-neutral-dark-alt);
+    outline-offset: 2px;
+}
+
+#skipcontent {
+    background-color: #fff;
+    color: #000;
+    display: block;
+    left: 0;
+    padding: 1rem;
+    position: fixed;
+    top: -80px;
+}
+
+#skipcontent:focus {
+    top: 0;
+    z-index: 100;
+}
+
+.sharer-bar {
+    display: inline-block;
+    height: 1.5rem;
+    line-height: 1.5;
+    vertical-align: super;
+    width: 100%;
+    margin-bottom: 2em;
+}
+
+.share-link {
+    display: inline-block;
+    height: 1.5rem;
+    line-height: 1.5;
+    margin: auto;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    vertical-align: super;
+    text-decoration: none;
+}
+
+.share-link span {
+    display: inline-block;
+    height: 1.5rem;
+    margin: auto;
+    vertical-align: super;
+}
+
+.share-link svg {
+    display: inline-block;
+    height: 1.5rem;
+    margin: auto;
+    width: auto;
+}

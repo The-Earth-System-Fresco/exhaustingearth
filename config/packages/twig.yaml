@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../../vendor/symfony/dependency-injection/Loader/schema/services.schema.json
+twig:
+    file_name_pattern: '*.twig'
+    globals:
+        supported_locales: '%app.supported_locales%'
+        escaped_default_share_text: '%escaped_default_share_text%'
+        globals_website_title_suffix: '%globals_website_title_suffix%'
+        globals_website_url: '%globals_website_url%'
+        globals_website_name: '%globals_website_name%'
+        globals_website_subtitle: '%globals_website_subtitle%'
+        globals_website_description: '%globals_website_description%'
+        globals_facebook_app_id: '%globals_facebook_app_id%'
+        website_title: 'Exhausting Earth'
+when@test:
+    twig:
+        strict_variables: true
