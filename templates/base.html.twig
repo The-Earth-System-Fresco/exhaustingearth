@@ -2,7 +2,7 @@
 <html lang="{{ app.locale }}">
     <head>
         <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %} | {{ website_title }}</title>
+        <title>{% block title %}{% if title is defined and title is not empty %}{{ title }}{% else %}Welcome!{% endif %}{% endblock %} | {{ website_title }}</title>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
@@ -60,8 +60,7 @@
         {%- endblock %}
     </head>
     <body {% block body_attributes %}{% endblock %}>
-        <a tabindex="0" id="skip-content" href="#maincontent"
-           title="{{ 'global.skipcontent.label'|trans }}">{{ 'global.skipcontent.label'|trans }}</a>
+        <a tabindex="0" id="skipcontent" href="#maincontent" title="{{ 'global.skipcontent.label'|trans }}">{{ 'global.skipcontent.label'|trans }}</a>
         <main id="swup">
 
             {% block beforemenu %}{% endblock %}
@@ -69,7 +68,7 @@
             {% block menu %}{% endblock %}
 
             {% block messages %}
-                {% if app.flashes is defined and app.session.flashbag.peekAll()|length > 0 and app.request.xmlHttpRequest is same as(false) and app.request.headers.get('x-turbo-request-id') is empty %}
+                {% if app.flashes is defined and app.flashes|length > 0 and app.request.xmlHttpRequest is same as(false) and app.request.headers.get('x-turbo-request-id') is empty %}
                     <div class="spaceless-row">
                         <div class="main-column">
                             <div class="messages">
@@ -120,10 +119,10 @@
                                 <a class="inline-block mb-4 mr-2 lg:mr-8" href="https://checklists.opquast.com/en/web-quality-assurance/" title="WCAG 2AA compliance (new window)">
                                     <img height="24px" class="inline-block" src="{{ asset('images/wcag2AA.png') }}" alt="WCAG 2AA compliance logo">
                                 </a>
-                                <a class="inline-block mb-4 mr-2 lg:mr-8" href="https://validator.w3.org/check?uri=https%3A%2F%2Fmtgprime.fr%2F&charset=%28detect+automatically%29&doctype=Inline&group=0" title="W3C HTML5 compliance (new window)">
+                                <a class="inline-block mb-4 mr-2 lg:mr-8" href="https://validator.w3.org/check?uri=https%3A%2F%2Fexhausting.earth%2F&charset=%28detect+automatically%29&doctype=Inline&group=0" title="W3C HTML5 compliance (new window)">
                                     <img height="24px" class="inline-block" src="{{ asset('images/html5-valid.png') }}" alt="W3C HTML5 compliance logo">
                                 </a>
-                                <a class="inline-block mb-4 mr-2 lg:mr-8" href="https://jigsaw.w3.org/css-validator/validator?uri=https%3A%2F%2Fmtgprime.fr%2F&profile=css3svg&usermedium=all&warning=1&vextwarning=&lang=fr" title="W3C CSS compliance (new window)">
+                                <a class="inline-block mb-4 mr-2 lg:mr-8" href="https://jigsaw.w3.org/css-validator/validator?uri=https%3A%2F%2Fexhausting.earth%2F&profile=css3svg&usermedium=all&warning=1&vextwarning=&lang=fr" title="W3C CSS compliance (new window)">
                                     <img height="24px" class="inline-block" src="{{ asset('images/valid-css.png') }}" alt="W3C CSS compliance logo">
                                 </a>
                             </div>

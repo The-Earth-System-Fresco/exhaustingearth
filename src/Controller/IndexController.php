@@ -20,7 +20,7 @@ final class IndexController extends AbstractController
      *
      * @return Response
      */
-    #[Route('/', name: 'front_index', methods: ['GET'], priority: 100)]
+    #[Route('/', name: 'index', methods: ['GET', 'HEAD', 'OPTIONS'], priority: 100)]
     public function index(Request $request): Response
     {
         // Get the supported locales parameter from services
@@ -29,12 +29,12 @@ final class IndexController extends AbstractController
 
         if ($supportedLocales !== []) {
             return $this->redirectToRoute(
-                'front_home',
+                'home',
                 ['_locale' => $request->getPreferredLanguage($supportedLocales)]
             );
         }
 
         // By default, return to default locale :(
-        return $this->redirectToRoute('front_home');
+        return $this->redirectToRoute('home');
     }
 }

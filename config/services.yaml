@@ -1,7 +1,7 @@
 parameters:
     app.default_locale: 'en'
-    app.supported_locales: ['en', 'fr', 'de', 'it', 'es', 'pt', 'ja', 'zh', 'fil', 'cs']
-    app.supported_locales_route_requirement: 'en|fr|de|it|es|pt|ja|zh|fil|cs'
+    app.supported_locales: [ 'en', 'zh', 'hi', 'es', 'ar', 'fr', 'bn', 'pt', 'id', 'ru', 'ja', 'de', 'it', 'ko' ]
+    app.supported_locales_route_requirement: 'en|zh|hi|es|ar|fr|bn|pt|id|ru|ja|de|it|ko'
     # ----
     escaped_default_share_text: 'Exhausting Earth - %globals_website_subtitle%'
     globals_website_subtitle: 'Estimating the status of Earth, pollution and resource depletion.'

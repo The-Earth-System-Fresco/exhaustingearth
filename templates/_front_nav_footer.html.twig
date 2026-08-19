@@ -1,10 +1,28 @@
 <nav>
     <ul class="menu-{{ zone|default('header') }} justify-evenly items-stretch">
         <li class="first home-link">
-            <a tabindex="0" href="{{ url('front_home') }}" title="{{ 'front.nav.home.title'|trans }}">{{ 'front.nav.home.label'|trans }}</a>
+            <a tabindex="0" href="{{ url('home') }}" title="{{ 'front.nav.home.title'|trans }}">{{ 'front.nav.home.label'|trans }}</a>
         </li>
         <li>
-            <a target="_blank" href="https://www.stockholmresilience.org/research/planetary-boundaries.html" title="{{ 'global.rules.title'|trans|e('html_attr') }}">{{ 'global.rules.label'|trans }}</a>
+            <a href="{{ url('legal') }}" title="{{ 'front.nav.legal.title'|trans }}">{{ 'front.nav.legal.label'|trans }}</a>
+        </li>
+        <li>
+            <a target="_blank" href="https://www.stockholmresilience.org/research/planetary-boundaries.html" title="Stockholm Resilience Center">Stockholm Resilience Center</a>
+        </li>
+        <li>
+            <a target="_blank" href="https://www.theearthsystemfresco.org/" title="The Earth System Fresco">
+                <img src="{{ asset('images/logo-tesf-small.png') }}" alt="The Earth System Fresco"/> The Earth System Fresco
+            </a>
+        </li>
+        <li>
+            <a target="_blank" href="https://discord.com/invite/uRNsxj7TBT" title="The Earth System Fresco Discord">
+                <img src="{{ asset('images/discord-logo.png') }}" alt="The Earth System Fresco Discord"/> The Earth System Fresco Discord
+            </a>
+        </li>
+        <li>
+            <a target="_blank" href="https://workshops.theearthsystemfresco.org" title="{{ 'front.nav.workshops.title'|trans }}">
+                📝 {{ 'front.nav.workshops.label'|trans }}
+            </a>
         </li>
     </ul>
 </nav>

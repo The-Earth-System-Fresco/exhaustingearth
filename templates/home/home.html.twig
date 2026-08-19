@@ -10,7 +10,7 @@
     <div class="top-video-overflow-container min-h-screen">
         <div class="top-video-height-container min-h-[1300px]">
             <video class="hidden lg:block" controlslist="nodownload, nofullscreen, noremoteplayback" disablepictureinpicture="" autoplay="" muted="" loop="loop">
-                <source src="{{ asset('videos/numbers.mp4') }}" type="video/mp4">
+                <source src="{{ asset('videos/earth.mp4') }}" type="video/mp4">
             </video>
             <div class="video-replacement-image block lg:hidden h-screen"></div>
         </div>
@@ -18,18 +18,52 @@
 {% endblock %}
 
 {% block main_layout %}
-    <div class="main-row theme1 unique-row justify-center transparent-row min-h-screen">
+    <div class="main-row theme1 unique-row justify-center transparent-row min-h-screen mb-20">
         <div class="main-column main-content h-full w-full">
             {% block main_content %}
                 {% block body %}
-                    <div class="w-full text-center flex flex-col justify-center items-center">
-                        <div class="w-full flex flex-col justify-center items-center">
-                            <h1 class="w-auto inline-block beta">{{ 'front.home.title'|trans }}</h1>
-                            <p class="w-full inline-block text-lg italic">{{ 'front.home.subtitle'|trans }}</p>
-                            {{ include('_share_links.html.twig') }}
+                    <div class="w-full text-center flex flex-col justify-between items-center h-[calc(40vh)]">
+                        <div
+                            class="w-full flex flex-col justify-center items-center text-xl lg:text-3xl"
+                            data-controller="typed-intro"
+                            id="typed-intro"
+                            data-typed-intro-texts-value="{{ [
+                                'front.home.intro.text1',
+                                'front.home.intro.text2',
+                                'front.home.intro.text3',
+                                'front.home.intro.text4',
+                                'front.home.intro.text5',
+                                'front.home.intro.text6',
+                                'front.home.intro.text7',
+                                'front.home.intro.text8',
+                                'front.home.intro.text9',
+                                'front.home.intro.text10',
+                                'front.home.intro.text11',
+                                'front.home.intro.text12',
+                                'front.home.intro.text13',
+                            ]|map(key => key|trans)|json_encode|e('html_attr') }}"
+                        >
+                            <div data-typed-intro-target="container" class="min-h-20 intro-typed relative">
+                                <span class="absolute -top-0 -left-0 w-8 h-8 border-l-2 border-t-2 shadow-md"></span>
+                                <span data-typed-intro-target="text" class="min-h-[1.5em] text-center title shiny-text"></span>
+                                <span class="absolute -bottom-0 -right-0 w-8 h-8 border-r-2 border-b-2 shadow-md"></span>
+                            </div>
+                            <div data-typed-intro-target="actions" class="hidden mt-4 mb-12 flex flex-col gap-4 items-center">
+                                <div class="mb-12">
+                                    <img class="h-[8em] w-auto shadow-white-deep pl-[5px] pt-[5px] relative" src="{{ asset('images/exhausting-earth.png') }}" alt="Exhausting Earth Logo"/>
+                                </div>
+                                <div class="flex gap-4">
+                                    <button class="btn btn-blue text-lg capitalize title" type="button" data-action="typed-intro#restart" title="{{ 'global.readagain.title'|trans }}">{{ 'global.readagain.title'|trans }}</button>
+                                    <a class="btn btn-blue text-lg capitalize title" href="{{ url('state') }}" title="{{ 'global.learnmore.title'|trans }}">{{ 'global.learnmore.label'|trans }}</a>
+                                </div>
+                            </div>
                         </div>
-                        <div class="w-full lg:mt-28 pb-8 format-incentive lg:max-w-3/4 flex flex-col justify-center items-center">
-
+                        <div class="w-full flex flex-col justify-center items-center">
+                            <h1 class="w-auto inline-block shiny-text text-4xl lg:text-6xl">
+                                <img class="h-[1em] w-auto align-[center]" src="{{ asset('images/exhausting-earth-small.png') }}" alt="Exhausting Earth Logo"/>
+                                {{ 'front.home.title'|trans }}
+                            </h1>
+                            <h2 class="inline-block text-lg italic equal-subtitle">{{ 'front.home.subtitle'|trans }}</h2>
                         </div>
                     </div>
                 {% endblock %}

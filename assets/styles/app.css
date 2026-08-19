@@ -31,13 +31,15 @@
     --theme-neutral-medium: #9ca3af;
     --theme-neutral-dark: #1f2937;
     --theme-neutral-dark-alt: #111827;
+    --theme-neutral-dark-translucent: rgba(20, 20, 20, 0.25);
+    --theme-neutral-dark-translucent-alt: rgba(20, 20, 20, 0.6);
 
     --theme-red: #f24236;
     --theme-red-alt: #a32214;
     --theme-yellow: #F5F749;
     --theme-yellow-alt: #9a9522;
-    --theme-blue: #2E86AB;
-    --theme-blue-alt: #0e617c;
+    --theme-blue: #41bef2;
+    --theme-blue-alt: #2a9fc6;
 }
 
 * {
@@ -55,15 +57,6 @@
     --tw-content: '';
 }
 
-.clearfix:before, .clearfix:after {
-    content: '';
-    display: table;
-}
-
-.clearfix:after {
-    clear: both;
-}
-
 html {
     font-optical-sizing: auto;
     font-size: 14px;
@@ -75,7 +68,7 @@ html {
 }
 
 body {
-    background: radial-gradient(circle at center, var(--theme-black) 600px, var(--theme-black-alt) 2500px);
+    background: radial-gradient(circle at 50% 50%, #050515 0%, #02020b 65%, #02020b 100%);
     color: var(--theme-white);
     font-style: normal;
     font-weight: normal;
@@ -96,11 +89,93 @@ a:hover {
     color: var(--theme-yellow-alt);
 }
 
-h1, h2, h3, h4, h5, h6,
-.title-h1, .title-h2, .title-h3, .title-h4, .title-h5, .title-h6 {
+h1, h2, h3, h4, h5, h6 {
     font-family: 'ScienceGothic', 'Arial', sans-serif;
     font-weight: 600;
     text-wrap: balance;
+}
+
+h1, .title-h1 {
+    display: inline-block;
+    font-size: 2.3em;
+    line-height: 1.25;
+    margin-bottom: 1.25rem;
+    padding: 1.25rem 0.75rem;
+    position: relative;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+h2, .title-h2 {
+    display: inline-block;
+    font-size: 1.8em;
+    line-height: 1.5;
+    margin-bottom: 0.75rem;
+    margin-top: 1.25rem;
+    position: relative;
+    text-transform: uppercase;
+}
+
+h3, .title-h3 {
+    display: inline-block;
+    font-size: 1.5em;
+    line-height: 1.5;
+    margin-bottom: 0.25rem;
+    margin-top: 0.5rem;
+    position: relative;
+    text-transform: uppercase;
+    width: 100%;
+}
+
+h4, .title-h4 {
+    display: inline-block;
+    font-size: 1.2em;
+    line-height: 1.5;
+    margin-bottom: 0.25rem;
+    margin-top: 0.25rem;
+    position: relative;
+    text-transform: uppercase;
+    width: 100%;
+}
+
+h5, .title-h5 {
+    display: inline-block;
+    font-size: 1.05em;
+    line-height: 1.5;
+    margin-bottom: 0.25rem;
+    margin-top: 0.25rem;
+    position: relative;
+    text-transform: uppercase;
+    width: 100%;
+}
+
+.title {
+    font-family: 'ScienceGothic', 'Arial', sans-serif !important;
+    font-weight: 600;
+}
+
+.equal-subtitle {
+    position: relative;
+    display: inline-block;
+    padding: 0.5rem 1em;
+}
+
+.equal-subtitle::before,
+.equal-subtitle::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: var(--theme-neutral-medium);
+}
+
+.equal-subtitle::before {
+    top: 0;
+}
+
+.equal-subtitle::after {
+    bottom: 0;
 }
 
 span, strong, em {
@@ -232,4 +307,575 @@ select:focus,
     height: 1.5rem;
     margin: auto;
     width: auto;
+}
+
+.top-video-overflow-container {
+    height: 100vh;
+    min-height: 800px;
+    position: absolute;
+    width: 100%;
+}
+
+.top-video-height-container {
+    height: 100%;
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    width: 100%;
+    z-index: 0;
+}
+
+.top-video-height-container video {
+    height: auto;
+    left: 50%;
+    min-height: 100%;
+    min-width: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: auto;
+}
+
+.top-video-height-container::after {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.55);
+    content: ' ';
+    left: 0;
+    top: 0;
+}
+
+.video-replacement-image {
+    background: transparent url('../images/exhausting-earth.png') center center / cover no-repeat;
+    opacity: 0.4;
+}
+
+.main-content .main-row {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    min-height: 800px;
+    width: 100%;
+}
+
+.main-column {
+    max-width: 1600px;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    position: relative;
+    width: 100%;
+}
+
+.spacer-row {
+    background-color: transparent;
+    border: none !important;
+    box-shadow: none !important;
+    height: 3em;
+    width: 100%;
+}
+
+.table {
+    font-size: 0.9em;
+    margin: 0.1em;
+    table-layout: fixed;
+    width: 100%;
+}
+
+/*noinspection ALL*/
+.table-auto {
+    table-layout: auto !important;
+}
+
+.table.center {
+    text-align: center;
+}
+
+.table thead {
+    border-style: solid;
+    border-width: 0 0 3px 0;
+}
+
+.table th {
+    overflow-wrap: anywhere;
+    padding: 0.6em 0.5em;
+}
+
+.table td {
+    overflow-wrap: anywhere;
+    padding: 0.6em 0.5em;
+}
+
+table li {
+    margin: 0 !important;
+}
+
+table ul {
+    margin: 0 !important;
+}
+
+.top-menu {
+    align-items: center;
+    background-color: transparent;
+    color: var(--theme-neutral-dark);
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    position: relative;
+    top: 0;
+    width: 100%;
+    z-index: 50;
+}
+
+.menu a {
+    color: var(--theme-white);
+    cursor: pointer;
+    display: inline-block;
+    font-family: 'ScienceGothic', sans-serif;
+    font-size: 1.2em;
+    letter-spacing: 0.1em;
+    line-height: 1.6rem;
+    padding: 0.68em 1.1em;
+    position: relative;
+    text-decoration: none;
+    text-shadow: 1px 1px 1px var(--theme-neutral-dark), -1px -1px 1px var(--theme-neutral-dark-alt);
+    text-wrap: balance;
+    transition: all 0.1s ease-out;
+    vertical-align: middle;
+    width: 100%;
+}
+
+.menu a:visited {
+    color: var(--theme-white);
+}
+
+
+@media screen and (max-width: 1500px) {
+    .menu a, .menu a:visited {
+        padding: 0.5em 0.3em;
+    }
+}
+
+.menu a:hover {
+    color: var(--theme-blue) !important;
+}
+
+.menu a::after {
+    background-color: var(--theme-blue-alt);
+    bottom: 0;
+    content: '';
+    height: 1px;
+    left: 1.2em;
+    position: absolute;
+    transform: scaleX(0);
+    transform-origin: bottom right;
+    transition: transform 0.2s ease-out;
+    width: calc(100% - 2.4em);
+}
+
+.menu a:hover:after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+.menu ul li ul li a::after {
+    display: none;
+    content: '';
+}
+
+.menu a img, .menu a svg {
+    display: inline !important;
+    line-height: 1em;
+    margin-bottom: 0.2em;
+    max-height: 1em;
+    max-width: 1em;
+    vertical-align: middle;
+}
+
+/*noinspection ALL*/
+.iconshape {
+    color: var(--theme-yellow-light);
+    fill: var(--theme-yellow-light);
+}
+
+#header-menu {
+    position: relative;
+}
+
+.header .home-link a {
+    padding-left: 60px;
+}
+
+.header .home-link a::before {
+    background: transparent url("../images/exhausting-earth-small.png") center center / contain no-repeat scroll;
+    border-radius: 4px;
+    content: ' ';
+    height: 22px;
+    left: 20px;
+    position: absolute;
+    top: 13px;
+    width: 30px;
+}
+
+.header li:hover {
+    border-radius: 3px 3px 0 0;
+    color: var(--theme-yellow-alt);
+}
+
+.menu nav > ul {
+    display: flex;
+    flex-direction: column;
+}
+
+@media (min-width: 1024px) {
+    .menu nav > ul {
+        flex-direction: row;
+    }
+}
+
+.header.menu nav > ul > li {
+    border-color: transparent;
+    border-style: solid;
+    border-width: 0 1px;
+    position: relative;
+}
+
+.header.menu nav > ul > li:hover {
+    background-color: transparent;
+}
+
+.header.menu nav > ul > li:hover::before {
+    content: ' ';
+    height: 100%;
+    position: absolute;
+    width: 100%;
+}
+
+.header.menu nav > ul > li:hover > ul {
+    background-color: var(--theme-neutral-dark-translucent-alt);
+    border-radius: 3px;
+    transition: all 0.15s ease-out;
+    box-shadow: 0 0 3px -1px var(--theme-blue-alt), 0 0 10px -3px var(--theme-black-alt);
+}
+
+.menu li {
+    border-radius: 0 0 0 0;
+    min-width: 10em;
+    padding: 0;
+    position: relative;
+    text-align: center;
+    transition: all 0.06s ease-out;
+}
+
+.menu nav > ul > li > ul {
+    color: var(--theme-yellow);
+    display: none;
+    flex-direction: column;
+    min-width: 12em;
+    position: absolute;
+    overflow: hidden;
+}
+
+.menu-header > li > ul > li > ul > li > a {
+    color: var(--theme-neutral-medium);
+}
+
+.menu nav > ul > li:nth-last-child(-n+2) > ul {
+    right: 0;
+}
+
+.menu nav > ul > li:nth-last-child(-n+2) > ul a {
+    text-align: right;
+}
+
+.menu-header > li > a {
+    margin-bottom: 0.5em;
+}
+
+#locales ul {
+    min-width: 13em;
+}
+
+#locales ul a {
+    padding: 0.35em 1em;
+    font-size: 0.95em;
+}
+
+.menu nav > ul > li:not(:nth-last-child(-n+2)) > ul {
+    left: 0;
+}
+
+.menu-open nav > ul > li > ul {
+    display: flex !important;
+    position: relative;
+    width: 100%;
+}
+
+.menu nav > ul > li:hover > ul {
+    display: flex;
+    min-width: 20em;
+    width: 100%;
+}
+
+.menu nav > ul > li:hover > ul > li:hover {
+    transition: all 0.08s ease-out;
+}
+
+.menu-separator {
+    background-color: var(--theme-neutral-dark-alt);
+    height: 0.2em;
+}
+
+.menu {
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    .menu {
+        align-items: center;
+        display: flex;
+        justify-content: center;
+    }
+}
+
+/*noinspection ALL*/
+.menu-open {
+    display: flex !important;
+    padding-bottom: 1.2em;
+}
+
+.footer {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+}
+
+.footer-text {
+    padding: 3em 0;
+    text-align: center;
+}
+
+.main-content {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    min-height: 1.5rem;
+    position: relative;
+    width: 100%;
+}
+
+@media (min-width: 1024px) {
+    .main-content {
+        min-height: 10rem;
+    }
+}
+
+.spaceless-row, .main-row {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.main-row {
+    border-style: solid;
+    border-width: 0;
+}
+
+.main-content .main-row {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    min-height: 800px;
+    width: 100%;
+}
+
+.main-column {
+    max-width: 1600px;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    position: relative;
+    width: 100%;
+}
+
+.main-row ul, .main-row ol {
+    margin-bottom: 1.5em;
+}
+
+.main-row ul li {
+    list-style: disc inside none;
+    margin-bottom: 0.3em;
+    margin-left: 1.5em;
+}
+
+.main-row ol li {
+    list-style: decimal inside none;
+    margin-bottom: 0.3em;
+    margin-left: 1.5em;
+}
+
+#typed-intro {
+    min-height: 1.5em;
+}
+
+.intro-typed {
+    min-height: 1.5em;
+    background-color: var(--theme-neutral-dark-translucent);
+    padding: 0.75em 1.5em;
+}
+
+.typed-terminal-cursor {
+    display: inline-block;
+    width: 0.55em;
+    height: 1em;
+    margin-left: 0.02em;
+    background: var(--theme-yellow);
+    vertical-align: -0.1em;
+    animation: typed-terminal-blink 0.85s steps(1) infinite;
+}
+
+@keyframes typed-terminal-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.btn {
+    --tw-bg-opacity: 1 !important;
+    border-color: transparent;
+    border-radius: 0.35rem;
+    border-width: 1px;
+    cursor: pointer;
+    display: inline-block;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    line-height: 1.75rem;
+    padding: 0.35em 1.2rem 0.5em;
+    text-align: center;
+    --tw-text-opacity: 1 !important;
+    text-wrap: balance;
+    text-decoration: none;
+    font-size: 1em;
+}
+
+.btn:focus {
+    outline: #000 solid 1px;
+}
+
+.btn-big {
+    border-radius: 0.75rem;
+    font-size: 1.75rem;
+    line-height: 2rem;
+    padding: 0.7em 1.45em;
+    text-transform: uppercase;
+    transition: all 0.15s ease-out;
+}
+
+.btn:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.btn-nowrap {
+    white-space: nowrap;
+    text-wrap: nowrap;
+}
+
+.btn-red {
+    background-color: var(--theme-red);
+    color: var(--theme-red-alt) !important;
+}
+
+.btn-red:hover {
+    background-color: var(--theme-red-alt) !important;
+}
+
+.btn-blue {
+    background-color: var(--theme-black);
+    color: var(--theme-blue) !important;
+    border: 1px solid var(--theme-blue);
+}
+
+.btn-blue:hover {
+    background-color: var(--theme-black-alt);
+    color: var(--theme-white-alt) !important;
+    border: 1px solid var(--theme-white-alt);
+}
+
+.btn-yellow {
+    background-color: var(--theme-yellow);
+    color: var(--theme-yellow-alt) !important;
+}
+
+.btn-yellow:hover {
+    background-color: var(--theme-yellow-alt);
+}
+
+.shiny-text {
+    background-size: 250% 100% !important;
+    background: linear-gradient(110deg, currentColor 0%, currentColor 40%, white 50%, currentColor 60%, currentColor 100%) 200% 0;
+    background-size: auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shiny-text 4s ease-in-out infinite, title-glow 2.5s ease-in-out infinite;
+    color: var(--theme-blue);
+}
+
+@keyframes shiny-text {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+@keyframes title-glow {
+    0%, 100% {
+        text-shadow: 0 0 4px rgba(255, 255, 255, 0.15);
+    }
+
+    50% {
+        text-shadow: 0 0 6px rgba(255, 255, 255, 0.5),
+        0 0 16px rgba(255, 255, 255, 0.25);
+    }
+}
+
+.shadow-white-deep {
+    box-shadow: 0 0 250px 0 rgba(255, 255, 255, 0.85), 0 0 50px 0 rgba(255, 255, 255, 0.55) inset;
+    border-radius: 50%;
+    text-align: center;
+    vertical-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    animation: bright-flash 2.8s ease-in-out infinite;
+}
+
+@keyframes bright-flash {
+    0% {
+        filter: brightness(100%);
+        transform: scale(1);
+    }
+
+    5% {
+        filter: brightness(160%);
+        transform: scale(1.02);
+    }
+
+    10% {
+        filter: brightness(100%);
+        transform: scale(1);
+    }
+
+    15% {
+        filter: brightness(100%);
+        transform: scale(1);
+    }
+
+    100% {
+        filter: brightness(100%);
+        transform: scale(1);
+    }
 }

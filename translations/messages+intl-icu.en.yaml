@@ -1,3 +1,100 @@
 global:
     skipcontent:
         label: Skip to main content
+    learnmore:
+        title: 'Learn More About the State of the Earth'
+        label: 'Learn More ›'
+    readagain:
+        title: '↻ Read Again'
+front:
+    home:
+        title: 'Exhausting Earth'
+        subtitle: 'Estimating Earth''s Resources: Usable and Remaining'
+        intro:
+            text1: 'Hi! This is Earth.'
+            text2: '6,378 km in radius. 6 sextillion tonnes. 100 km of atmosphere.'
+            text3: 'That''s a lot. But that''s all there is. Nothing more.'
+            text4: 'And our use of its surface is becoming critical.'
+            text5: 'And we are depleting it exponentially.'
+            text6: 'Not to mention that we are transforming the biosphere that covers it...'
+            text7: 'Faster than it can adapt.'
+            text8: 'Because we have used as many resources in more than 50,000 years...'
+            text9: 'As we are projected to use in the next 30 years.'
+            text10: 'Very few people on Earth understand its systemic nature.'
+            text11: 'This is totally unsustainable.'
+            text12: 'The clock is ticking.'
+            text13: 'So we need to start keeping an account.'
+    globals:
+        share:
+            facebook: 'Share on Facebook'
+            messenger_mobile: 'Send via Facebook Messenger (mobile)'
+            messenger_computer: 'Send via Facebook Messenger (desktop)'
+            twitter: 'Share on Twitter/X'
+            email: 'Send via email'
+            bluesky: 'Share on Bluesky'
+            reddit: 'Share on Reddit'
+            link: 'Copy link'
+    nav:
+        home:
+            title: 'Exhausting Earth - Home'
+            label: 'Home'
+        index:
+            title: 'State of the Earth — Systemic Constants and Variables, Resource Depletion, and Pollution Generation'
+            label: '📉 State of the Earth'
+        about:
+            title: 'More info about this website'
+            label: 'About/Methodology'
+        legal:
+            title: 'Legal Information'
+            label: 'Legal'
+        workshops:
+            label: 'Get Trained for Free'
+            title: 'The Earth System Fresco Workshops'
+        resources:
+            title: 'State of Resources'
+            label: 'Resources'
+            atoms:
+                title: 'Atoms'
+                label: 'Atoms'
+            energyflows:
+                title: 'Energy Flows'
+                label: 'Energy Flows'
+            inorganic_compounds_minerals:
+                title: 'Inorganic Compounds and Minerals'
+                label: 'Inorganic Compounds and Minerals'
+            organic_compounds_biological:
+                title: 'Organic Compounds and Biological'
+                label: 'Organic Compounds and Biological'
+        pollution:
+            title: 'State of Pollution'
+            label: 'Pollution'
+            atmospheric_aerosol_loading:
+                label: 'Atmospheric Aerosol Loading'
+                title: 'Atmospheric Aerosol Loading'
+            biogeochemical_flows:
+                label: 'Biogeochemical Flows'
+                title: 'Biogeochemical Flows'
+            biosphere_integrity:
+                label: 'Biosphere Integrity'
+                title: 'Biosphere Integrity'
+            climate_change:
+                label: 'Climate Change'
+                title: 'Climate Change'
+            freshwater_change:
+                label: 'Freshwater Change'
+                title: 'Freshwater Change'
+            land_system_change:
+                label: 'Land-system Change'
+                title: 'Land-system Change'
+            novel_entities:
+                label: 'Novel Entities'
+                title: 'Novel Entities'
+            ocean_acidification:
+                label: 'Ocean Acidification'
+                title: 'Ocean Acidification'
+            stratospheric_ozone_depletion:
+                label: 'Stratospheric Ozone Depletion'
+                title: 'Stratospheric Ozone Depletion'
+        state:
+            label: 'State of the Earth'
+            title: 'State of the Earth'

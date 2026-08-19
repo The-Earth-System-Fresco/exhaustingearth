@@ -7,4 +7,24 @@ import './stimulus_bootstrap.js';
  */
 import './styles/app.css';
 
-console.log('This log comes from assets/app.js - welcome to AssetMapper! 🎉');
+function mobileMenuTrigger() {
+    const toggle = document.getElementById('mobile-menu-toggle');
+    const menu = document.getElementById('header-menu');
+
+    if (!toggle || !menu) return;
+
+    // remove any existing listener before adding a new one
+    toggle.removeEventListener('click', toggle._handler || (() => {
+    }));
+
+    const handler = () => {
+        menu.classList.toggle('menu-open');
+    };
+
+    toggle.addEventListener('click', handler);
+    toggle._handler = handler; // store reference to remove later
+}
+
+(function () {
+    mobileMenuTrigger();
+})();

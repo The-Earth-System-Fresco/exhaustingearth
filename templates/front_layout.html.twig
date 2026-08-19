@@ -16,5 +16,18 @@
 {% endblock %}
 
 {% block main_content %}
+    {% if title is defined and title is not empty %}
+        <section class="main-column main-content">
+            <h1 class="font-bold text-5xl w-full lg:w-3/4 leading-normal text-center py-2 lg:my-4 tracking-wide spark-title spot-title">
+                {{ title }}
+            </h1>
+        </section>
+    {% endif %}
+
+    {% if breadcrumb is defined and breadcrumb is not empty %}
+        <div class="main-column">
+            {{ include('_breadcrumb.html.twig') }}
+        </div>
+    {% endif %}
     {% block body %}{% endblock %}
 {% endblock %}

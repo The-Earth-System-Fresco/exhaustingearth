@@ -1,19 +1,49 @@
 <nav class="w-full">
     <ul class="menu-{{ zone|default('header') }} justify-evenly items-stretch">
         <li class="first home-link">
-            <a tabindex="0" href="{{ url('front_home') }}" title="{{ 'front.nav.home.title'|trans }}">{{ 'front.nav.home.label'|trans }}</a>
+            <a tabindex="0" href="{{ url('home') }}" title="{{ 'front.nav.home.title'|trans }}">{{ 'front.nav.home.label'|trans }}</a>
         </li>
         <li>
-            <a tabindex="0" href="{{ url('front_home') }}" title="{{ 'front.nav.mtg.index.title'|trans }}">
-                <span class="icon-docs"></span> {{ 'front.nav.mtg.index.label'|trans }}
+            <a tabindex="0" href="{{ url('index') }}" title="{{ 'front.nav.index.title'|trans }}">
+                <span class="icon-docs"></span> {{ 'front.nav.index.label'|trans }}
             </a>
-            <ul class="">
+            <ul>
                 <li>
-                    <a tabindex="0" href="" title="">
-                        <span class="icon-chart-bar"></span>
+                    <a tabindex="0" href="{{ url('resources_index') }}" title="{{ 'front.nav.resources.title'|trans }}">
+                        <span>▼ {{ 'front.nav.resources.label'|trans }}</span>
+                    </a>
+                    <ul>
+                        <li>
+                            <a tabindex="0" href="{{ url('resources_energy_flows_index') }}" title="{{ 'front.nav.resources.energyflows.title'|trans }}">
+                                <span>{{ 'front.nav.resources.energyflows.label'|trans }}</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a tabindex="0" href="{{ url('resources_atoms_index') }}" title="{{ 'front.nav.resources.atoms.title'|trans }}">
+                                <span>{{ 'front.nav.resources.atoms.label'|trans }}</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a tabindex="0" href="{{ url('resources_inorganic_compounds_minerals_index') }}" title="{{ 'front.nav.resources.inorganic_compounds_minerals.title'|trans }}">
+                                <span>{{ 'front.nav.resources.inorganic_compounds_minerals.label'|trans }}</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a tabindex="0" href="{{ url('resources_organic_compounds_biological_index') }}" title="{{ 'front.nav.resources.organic_compounds_biological.title'|trans }}">
+                                <span>{{ 'front.nav.resources.organic_compounds_biological.label'|trans }}</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <a tabindex="0" href="{{ url('pollution_index') }}" title="{{ 'front.nav.pollution.title'|trans }}">
+                        <span>{{ 'front.nav.pollution.label'|trans }}</span>
                     </a>
                 </li>
             </ul>
+        </li>
+        <li>
+            <a tabindex="0" href="{{ url('about') }}" title="{{ 'front.nav.about.title'|trans }}">{{ 'front.nav.about.label'|trans }}</a>
         </li>
         <li id="locales">
             {% if supported_locales is defined and supported_locales is iterable %}
@@ -24,7 +54,7 @@
                         {% if supported_locale !== app.request.locale %}
                             <li>
                                 <a title="{{ supported_locale|locale_name(supported_locale)|u.title }}" tabindex="0" href="{{ url(app.request.attributes.get('_route', 'index'), app.request.attributes.get('_route_params', [])|merge({_locale: supported_locale})) }}">
-                                    {{ ux_icon('flag:' ~ supported_locale|replace({'en': 'gb', 'zh': 'cn', 'pt': 'br', 'fil': 'ph', 'cs': 'cz', 'ja': 'jp'}) ~ '-4x3') }} {{ supported_locale|locale_name(supported_locale)|u.title }}
+                                    {{ ux_icon('flag:' ~ supported_locale|replace({'en': 'gb', 'zh': 'cn', 'pt': 'br', 'ja': 'jp', 'hi': 'in', 'ko': 'kr'}) ~ '-4x3') }} {{ supported_locale|locale_name(supported_locale)|u.title }}
                                 </a>
                             </li>
                         {% endif %}

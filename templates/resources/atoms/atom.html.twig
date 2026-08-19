@@ -1,0 +1,13 @@
+{% extends 'front_layout.html.twig' %}
+
+{% block title %}{% endblock %}
+
+{% block body %}
+    {% include 'resources/atoms/_atom_header.html.twig' %}
+
+    {% set _atom_template = 'resources/atoms/' ~ atomKey ~ '.html.twig' %}
+    {% set _atom_content = include(_atom_template, {}, true, true) %}
+    {% if _atom_content is not empty %}
+        {{ _atom_content|raw }}
+    {% endif %}
+{% endblock %}
