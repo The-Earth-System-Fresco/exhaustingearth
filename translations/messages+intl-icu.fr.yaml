@@ -1,3 +1,9 @@
 global:
     skipcontent:
         label: Passer au contenu principal
+front:
+    nav:
+        resources:
+            energyflows:
+                gravitation:
+                    label: 'messages'

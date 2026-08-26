@@ -1,6 +1,28 @@
 {% extends 'front_layout.html.twig' %}
 
-{% block title %}{% endblock %}
-
 {% block body %}
+    <div class="periodic-wrapper">
+    {% if atoms is defined and atoms|length %}
+        {% set currentPeriod = -1 %}
+        {% for atom in atoms|sort((a, b) => a.atomicNumber <=> b.atomicNumber) %}
+            {% if atom.period != currentPeriod %}
+                {% if currentPeriod != -1 %}
+                    </div>
+                {% endif %}
+                <h2 class="period-title">Period {{ atom.period }}</h2>
+                <div class="period-grid" role="list">
+                {% set currentPeriod = atom.period %}
+            {% endif %}
+
+            <a role="listitem"
+               class="element-card"
+               href="{{ path('resources_atoms_atom', {'atomKey': atom.key}) }}"
+               title="{{ ('front.nav.resources.atoms.' ~ atom.key ~ '.title')|trans }}">
+                <span class="atomic-number">{{ atom.atomicNumber }}</span>
+                <span class="symbol">{{ atom.symbol }}</span>
+                <span class="name">{{ atom.nameEn }}</span>
+            </a>
+        {% endfor %}
+    {% endif %}
+    </div>
 {% endblock %}

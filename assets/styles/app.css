@@ -853,6 +853,76 @@ table ul {
     animation: bright-flash 2.8s ease-in-out infinite;
 }
 
+.periodic-wrapper {
+    display: grid;
+    gap: 1rem;
+}
+
+.period-title {
+    margin: .5rem 0 0;
+    font-size: 1rem;
+    color: var(--theme-white);
+}
+
+.period-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: .5rem;
+}
+
+@media (min-width: 640px) {
+    .period-grid {
+        grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    }
+
+    .period-title {
+        font-size: 1.1rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .period-grid {
+        grid-template-columns: repeat(10, minmax(100px, 1fr));
+    }
+}
+
+.element-card {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    align-content: start;
+    padding: .5rem;
+    border-radius: .5rem;
+    background: var(--theme-neutral-dark);
+    border: var(--theme-neutral-light) 1px solid;
+    text-decoration: none;
+    color: inherit;
+    transition: transform .15s ease, box-shadow .15s ease;
+    min-height: 84px;
+}
+
+.element-card:hover,
+.element-card:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .08);
+}
+
+.atomic-number {
+    font-size: .75rem;
+    opacity: .7;
+    justify-self: end;
+}
+
+.symbol {
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.name {
+    font-size: .8rem;
+    opacity: .9;
+}
+
 @keyframes bright-flash {
     0% {
         filter: brightness(100%);

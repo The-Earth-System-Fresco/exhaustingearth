@@ -59,6 +59,21 @@ front:
             energyflows:
                 title: 'Energy Flows'
                 label: 'Energy Flows'
+                surface_geothermal:
+                    label: 'Surface Geothermal'
+                    title: 'Surface Geothermal'
+                star_radiation:
+                    title: 'Star Radiation'
+                    label: 'Star Radiation'
+                nuclear_disintegration_fission_and_fusion:
+                    title: 'Nuclear Disintegration, Fission, and Fusion'
+                    label: 'Nuclear Disintegration, Fission, and Fusion'
+                gravitation:
+                    title: 'Gravitation'
+                    label: 'Gravitation'
+                cosmic_background_radiation:
+                    label: 'Cosmic Background Radiation'
+                    title: 'Cosmic Background Radiation'
             inorganic_compounds_minerals:
                 title: 'Inorganic Compounds and Minerals'
                 label: 'Inorganic Compounds and Minerals'

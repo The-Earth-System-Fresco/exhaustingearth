@@ -9,7 +9,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-#[Route('/pollution', name: 'pollution')]
+#[Route('/state-of-the-earth/pollution', name: 'pollution')]
 final class PollutionController extends AbstractController
 {
     #[Route('/atmospheric-aerosol-loading', name: '_atmospheric_aerosol_loading', methods: ['GET', 'HEAD', 'OPTIONS'])]
