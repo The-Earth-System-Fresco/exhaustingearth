@@ -99,10 +99,12 @@
                 {% endblock %}
             </div>
 
-            <div class="main-row spacer-row"></div>
+            {% block bottom_spacer %}
+                <div class="main-row spacer-row"></div>
+            {% endblock %}
 
             {% block footer %}
-                <div class="spaceless-row theme1">
+                <div class="spaceless-row theme1 footer-row">
                     <div class="main-column no-shadow">
                         <footer class="flex flex-col items-center justify-center w-full">
                             <div class="menu footer w-full">

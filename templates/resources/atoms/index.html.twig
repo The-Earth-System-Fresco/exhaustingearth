@@ -17,10 +17,10 @@
             <a role="listitem"
                class="element-card"
                href="{{ path('resources_atoms_atom', {'atomKey': atom.key}) }}"
-               title="{{ ('front.nav.resources.atoms.' ~ atom.key ~ '.title')|trans }}">
+               title="{{ ('atoms.' ~ atom.key ~ '.title')|trans({}, 'atoms') ?: atom.nameEn }}">
                 <span class="atomic-number">{{ atom.atomicNumber }}</span>
                 <span class="symbol">{{ atom.symbol }}</span>
-                <span class="name">{{ atom.nameEn }}</span>
+                <span class="name">{{ ('atoms.' ~ atom.key ~ '.label')|trans({}, 'atoms') ?: atom.nameEn }}</span>
             </a>
         {% endfor %}
     {% endif %}

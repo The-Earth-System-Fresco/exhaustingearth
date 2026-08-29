@@ -1,0 +1,13 @@
+{% if atom is defined and atomKey is defined and atom is not empty and atomKey is not empty %}
+
+    {% include 'resources/atoms/_atom_header.html.twig' %}
+
+    {% set _atom_template = 'resources/atoms/' ~ atomKey ~ '.html.twig' %}
+    {% set _atom_content = include(_atom_template, {}, true, true) %}
+    {% if _atom_content is not empty %}
+        {{ _atom_content|raw }}
+    {% else %}
+        {% include 'resources/atoms/_atom_details.html.twig' %}
+    {% endif %}
+{% endif %}
+

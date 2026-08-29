@@ -1,0 +1,15 @@
+resources:
+    no_data: 'N/A'
+    crustal_abundance: 'Crustal Abundance'
+    occurence:
+        label: 'Occurence'
+        natural: 'Natural'
+    extraction_trend:
+        label: 'Extraction Trend / Volume'
+        stable: 'Stable'
+    ore_trade_trend:
+        label: 'Ore Trade Trend'
+        stable: 'Stable'
+    extraction_reliability:
+        label: 'Extraction Reliability'
+        high: 'High Reliability'

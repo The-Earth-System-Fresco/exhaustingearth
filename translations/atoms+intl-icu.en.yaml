@@ -1,0 +1,473 @@
+atoms:
+    hydrogen:
+        label: 'Hydrogen'
+        title: 'Hydrogen'
+        part1: 'Hydrogen is the most abundant element in the universe.'
+    helium:
+        label: 'Helium'
+        title: 'Helium'
+        part1: 'Helium is a noble gas and the second most abundant element in the universe.'
+    lithium:
+        label: 'Lithium'
+        title: 'Lithium'
+        part1: 'Lithium is the lightest metal and the lightest solid element.'
+    beryllium:
+        label: 'Beryllium'
+        title: 'Beryllium'
+        part1: 'Beryllium is a light, stiff metal used in specialized alloys and technologies.'
+    boron:
+        label: 'Boron'
+        title: 'Boron'
+        part1: 'Boron is a metalloid found naturally in minerals such as borates.'
+    carbon:
+        label: 'Carbon'
+        title: 'Carbon'
+        part1: 'Carbon is the fundamental element of organic chemistry and life.'
+    nitrogen:
+        label: 'Nitrogen'
+        title: 'Nitrogen'
+        part1: 'Nitrogen makes up about 78% of Earth''s atmosphere.'
+    oxygen:
+        label: 'Oxygen'
+        title: 'Oxygen'
+        part1: 'Oxygen is essential for aerobic respiration and makes up about 21% of Earth''s atmosphere.'
+    fluorine:
+        label: 'Fluorine'
+        title: 'Fluorine'
+        part1: 'Fluorine is the most electronegative and reactive chemical element.'
+    neon:
+        label: 'Neon'
+        title: 'Neon'
+        part1: 'Neon is a noble gas known for its characteristic reddish-orange glow in electrical discharges.'
+    sodium:
+        label: 'Sodium'
+        title: 'Sodium'
+        part1: 'Sodium is a highly reactive alkali metal commonly found in salts such as sodium chloride.'
+    magnesium:
+        label: 'Magnesium'
+        title: 'Magnesium'
+        part1: 'Magnesium is a light metal essential to many biological processes and found in chlorophyll.'
+    aluminium:
+        label: 'Aluminium'
+        title: 'Aluminium'
+        part1: 'Aluminium is a lightweight metal widely used in construction, transport and packaging.'
+    silicon:
+        label: 'Silicon'
+        title: 'Silicon'
+        part1: 'Silicon is a metalloid abundant in Earth''s crust and fundamental to modern electronics.'
+    phosphorus:
+        label: 'Phosphorus'
+        title: 'Phosphorus'
+        part1: 'Phosphorus is an essential element for life and a key component of DNA and biological energy molecules.'
+    sulfur:
+        label: 'Sulfur'
+        title: 'Sulfur'
+        part1: 'Sulfur is a nonmetal abundant in minerals and essential to many biological molecules.'
+    chlorine:
+        label: 'Chlorine'
+        title: 'Chlorine'
+        part1: 'Chlorine is a reactive halogen widely used to disinfect water and produce chemicals.'
+    argon:
+        label: 'Argon'
+        title: 'Argon'
+        part1: 'Argon is a chemically inert noble gas that makes up nearly 1% of Earth''s atmosphere.'
+    potassium:
+        label: 'Potassium'
+        title: 'Potassium'
+        part1: 'Potassium is an alkali metal essential to nerve function and other biological processes.'
+    calcium:
+        label: 'Calcium'
+        title: 'Calcium'
+        part1: 'Calcium is an abundant metal essential to bones, teeth and many biological processes.'
+    scandium:
+        label: 'Scandium'
+        title: 'Scandium'
+        part1: 'Scandium is a transition metal used mainly in specialized aluminium alloys.'
+    titanium:
+        label: 'Titanium'
+        title: 'Titanium'
+        part1: 'Titanium is a strong, lightweight and corrosion-resistant transition metal.'
+    vanadium:
+        label: 'Vanadium'
+        title: 'Vanadium'
+        part1: 'Vanadium is a transition metal used mainly to strengthen steel and produce specialized alloys.'
+    chromium:
+        label: 'Chromium'
+        title: 'Chromium'
+        part1: 'Chromium is a transition metal valued for its hardness, corrosion resistance and compounds.'
+    manganese:
+        label: 'Manganese'
+        title: 'Manganese'
+        part1: 'Manganese is an essential trace element and an important component of steel production.'
+    iron:
+        label: 'Iron'
+        title: 'Iron'
+        part1: 'Iron is an abundant metal that forms the basis of steel and plays essential roles in biology.'
+    cobalt:
+        label: 'Cobalt'
+        title: 'Cobalt'
+        part1: 'Cobalt is a transition metal used in alloys, catalysts, pigments and rechargeable batteries.'
+    nickel:
+        label: 'Nickel'
+        title: 'Nickel'
+        part1: 'Nickel is a corrosion-resistant transition metal widely used in alloys and stainless steel.'
+    copper:
+        label: 'Copper'
+        title: 'Copper'
+        part1: 'Copper is an excellent electrical conductor widely used in electrical systems and alloys.'
+    zinc:
+        label: 'Zinc'
+        title: 'Zinc'
+        part1: 'Zinc is an essential metal widely used to protect steel from corrosion and to make alloys.'
+    gallium:
+        label: 'Gallium'
+        title: 'Gallium'
+        part1: 'Gallium is a soft metal with a low melting point used in semiconductors and optoelectronics.'
+    germanium:
+        label: 'Germanium'
+        title: 'Germanium'
+        part1: 'Germanium is a metalloid used in semiconductors, fiber optics and infrared technologies.'
+    arsenic:
+        label: 'Arsenic'
+        title: 'Arsenic'
+        part1: 'Arsenic is a metalloid that occurs naturally in minerals and is toxic in many chemical forms.'
+    selenium:
+        label: 'Selenium'
+        title: 'Selenium'
+        part1: 'Selenium is a nonmetal essential in trace amounts and used in electronics and glassmaking.'
+    bromine:
+        label: 'Bromine'
+        title: 'Bromine'
+        part1: 'Bromine is a reddish-brown halogen and the only nonmetal that is liquid at room temperature.'
+    krypton:
+        label: 'Krypton'
+        title: 'Krypton'
+        part1: 'Krypton is a rare noble gas found in trace amounts in Earth''s atmosphere.'
+    rubidium:
+        label: 'Rubidium'
+        title: 'Rubidium'
+        part1: 'Rubidium is a highly reactive alkali metal used mainly in specialized scientific applications.'
+    strontium:
+        label: 'Strontium'
+        title: 'Strontium'
+        part1: 'Strontium is an alkaline earth metal used in pyrotechnics, ceramics and specialized technologies.'
+    yttrium:
+        label: 'Yttrium'
+        title: 'Yttrium'
+        part1: 'Yttrium is a rare earth element used in ceramics, lasers and phosphors.'
+    zirconium:
+        label: 'Zirconium'
+        title: 'Zirconium'
+        part1: 'Zirconium is a corrosion-resistant metal widely used in nuclear reactors and ceramics.'
+    niobium:
+        label: 'Niobium'
+        title: 'Niobium'
+        part1: 'Niobium is a transition metal used to produce high-strength steels and superconducting materials.'
+    molybdenum:
+        label: 'Molybdenum'
+        title: 'Molybdenum'
+        part1: 'Molybdenum is a refractory metal used to strengthen steels and withstand high temperatures.'
+    technetium:
+        label: 'Technetium'
+        title: 'Technetium'
+        part1: 'Technetium is a radioactive element with no stable isotopes and important medical applications.'
+    ruthenium:
+        label: 'Ruthenium'
+        title: 'Ruthenium'
+        part1: 'Ruthenium is a rare platinum-group metal used in catalysts, electronics and specialized alloys.'
+    rhodium:
+        label: 'Rhodium'
+        title: 'Rhodium'
+        part1: 'Rhodium is a rare platinum-group metal widely used in catalytic converters.'
+    palladium:
+        label: 'Palladium'
+        title: 'Palladium'
+        part1: 'Palladium is a platinum-group metal widely used in catalysts, electronics and hydrogen technologies.'
+    silver:
+        label: 'Silver'
+        title: 'Silver'
+        part1: 'Silver is a precious metal with the highest electrical and thermal conductivity of any element.'
+    cadmium:
+        label: 'Cadmium'
+        title: 'Cadmium'
+        part1: 'Cadmium is a soft metal used in specialized applications including batteries and pigments.'
+    indium:
+        label: 'Indium'
+        title: 'Indium'
+        part1: 'Indium is a soft metal used extensively in transparent conductive coatings and electronics.'
+    tin:
+        label: 'Tin'
+        title: 'Tin'
+        part1: 'Tin is a malleable metal widely used in solder, coatings and alloys.'
+    antimony:
+        label: 'Antimony'
+        title: 'Antimony'
+        part1: 'Antimony is a metalloid used in alloys, flame retardants and specialized materials.'
+    tellurium:
+        label: 'Tellurium'
+        title: 'Tellurium'
+        part1: 'Tellurium is a rare metalloid used in alloys, thermoelectric materials and solar technologies.'
+    iodine:
+        label: 'Iodine'
+        title: 'Iodine'
+        part1: 'Iodine is a halogen essential to human thyroid function and used in medicine and industry.'
+    xenon:
+        label: 'Xenon'
+        title: 'Xenon'
+        part1: 'Xenon is a rare noble gas used in specialized lighting, medical imaging and propulsion systems.'
+    caesium:
+        label: 'Caesium'
+        title: 'Caesium'
+        part1: 'Caesium is a highly reactive alkali metal used in atomic clocks and specialized technologies.'
+    barium:
+        label: 'Barium'
+        title: 'Barium'
+        part1: 'Barium is an alkaline earth metal whose compounds have applications in medicine, drilling and industry.'
+    lanthanum:
+        label: 'Lanthanum'
+        title: 'Lanthanum'
+        part1: 'Lanthanum is a rare earth element used in optical glass, catalysts and rechargeable batteries.'
+    cerium:
+        label: 'Cerium'
+        title: 'Cerium'
+        part1: 'Cerium is the most abundant rare earth element and is widely used in catalysts and glass polishing.'
+    praseodymium:
+        label: 'Praseodymium'
+        title: 'Praseodymium'
+        part1: 'Praseodymium is a rare earth element used in powerful magnets, specialty glass and alloys.'
+    neodymium:
+        label: 'Neodymium'
+        title: 'Neodymium'
+        part1: 'Neodymium is a rare earth element essential to many powerful permanent magnets.'
+    promethium:
+        label: 'Promethium'
+        title: 'Promethium'
+        part1: 'Promethium is a radioactive rare earth element with no stable isotopes.'
+    samarium:
+        label: 'Samarium'
+        title: 'Samarium'
+        part1: 'Samarium is a rare earth element used in permanent magnets, lasers and nuclear applications.'
+    europium:
+        label: 'Europium'
+        title: 'Europium'
+        part1: 'Europium is a rare earth element widely used as a phosphor in displays and lighting.'
+    gadolinium:
+        label: 'Gadolinium'
+        title: 'Gadolinium'
+        part1: 'Gadolinium is a rare earth element used in magnets, materials science and medical imaging.'
+    terbium:
+        label: 'Terbium'
+        title: 'Terbium'
+        part1: 'Terbium is a rare earth element used in phosphors, solid-state devices and specialized materials.'
+    dysprosium:
+        label: 'Dysprosium'
+        title: 'Dysprosium'
+        part1: 'Dysprosium is a rare earth element used to improve the high-temperature performance of permanent magnets.'
+    holmium:
+        label: 'Holmium'
+        title: 'Holmium'
+        part1: 'Holmium is a rare earth element with exceptionally strong magnetic properties.'
+    erbium:
+        label: 'Erbium'
+        title: 'Erbium'
+        part1: 'Erbium is a rare earth element widely used in fiber-optic communications and specialized lasers.'
+    thulium:
+        label: 'Thulium'
+        title: 'Thulium'
+        part1: 'Thulium is the least abundant naturally occurring stable rare earth element.'
+    ytterbium:
+        label: 'Ytterbium'
+        title: 'Ytterbium'
+        part1: 'Ytterbium is a rare earth element used in specialized lasers, alloys and atomic clocks.'
+    lutetium:
+        label: 'Lutetium'
+        title: 'Lutetium'
+        part1: 'Lutetium is a dense rare earth element used in specialized catalysts and medical applications.'
+    hafnium:
+        label: 'Hafnium'
+        title: 'Hafnium'
+        part1: 'Hafnium is a corrosion-resistant metal used in nuclear control rods and advanced electronics.'
+    tantalum:
+        label: 'Tantalum'
+        title: 'Tantalum'
+        part1: 'Tantalum is a highly corrosion-resistant metal widely used in electronic capacitors.'
+    tungsten:
+        label: 'Tungsten'
+        title: 'Tungsten'
+        part1: 'Tungsten has the highest melting point of all elements and is used in high-temperature applications.'
+    rhenium:
+        label: 'Rhenium'
+        title: 'Rhenium'
+        part1: 'Rhenium is an extremely rare metal used in high-temperature superalloys and catalysts.'
+    osmium:
+        label: 'Osmium'
+        title: 'Osmium'
+        part1: 'Osmium is the densest naturally occurring element and belongs to the platinum-group metals.'
+    iridium:
+        label: 'Iridium'
+        title: 'Iridium'
+        part1: 'Iridium is an exceptionally corrosion-resistant platinum-group metal.'
+    platinum:
+        label: 'Platinum'
+        title: 'Platinum'
+        part1: 'Platinum is a precious metal widely used in catalysts, electronics, jewelry and industry.'
+    gold:
+        label: 'Gold'
+        title: 'Gold'
+        part1: 'Gold is a precious metal valued for its chemical stability, conductivity and scarcity.'
+    mercury:
+        label: 'Mercury'
+        title: 'Mercury'
+        part1: 'Mercury is the only metallic element that is liquid at standard room temperature.'
+    thallium:
+        label: 'Thallium'
+        title: 'Thallium'
+        part1: 'Thallium is a soft, highly toxic metal occurring naturally in small quantities.'
+    lead:
+        label: 'Lead'
+        title: 'Lead'
+        part1: 'Lead is a dense and malleable metal historically used extensively in construction, batteries and industry.'
+    bismuth:
+        label: 'Bismuth'
+        title: 'Bismuth'
+        part1: 'Bismuth is a dense, brittle metal and the heaviest element with a primordial isotope.'
+    polonium:
+        label: 'Polonium'
+        title: 'Polonium'
+        part1: 'Polonium is a highly radioactive element discovered in uranium ores.'
+    astatine:
+        label: 'Astatine'
+        title: 'Astatine'
+        part1: 'Astatine is an extremely rare and radioactive halogen with no stable isotopes.'
+    radon:
+        label: 'Radon'
+        title: 'Radon'
+        part1: 'Radon is a radioactive noble gas produced naturally by the decay of uranium and thorium.'
+    francium:
+        label: 'Francium'
+        title: 'Francium'
+        part1: 'Francium is an extremely rare and highly radioactive alkali metal.'
+    radium:
+        label: 'Radium'
+        title: 'Radium'
+        part1: 'Radium is a highly radioactive alkaline earth metal produced during the decay of uranium.'
+    actinium:
+        label: 'Actinium'
+        title: 'Actinium'
+        part1: 'Actinium is a radioactive actinide found in trace quantities in uranium ores.'
+    thorium:
+        label: 'Thorium'
+        title: 'Thorium'
+        part1: 'Thorium is a naturally radioactive actinide considered a potential nuclear fuel.'
+    protactinium:
+        label: 'Protactinium'
+        title: 'Protactinium'
+        part1: 'Protactinium is a rare and radioactive actinide occurring naturally in uranium ores.'
+    uranium:
+        label: 'Uranium'
+        title: 'Uranium'
+        part1: 'Uranium is a naturally radioactive actinide widely used as nuclear fuel.'
+    neptunium:
+        label: 'Neptunium'
+        title: 'Neptunium'
+        part1: 'Neptunium is a radioactive actinide produced mainly as a byproduct of nuclear reactions.'
+    plutonium:
+        label: 'Plutonium'
+        title: 'Plutonium'
+        part1: 'Plutonium is a radioactive actinide produced primarily in nuclear reactors.'
+    americium:
+        label: 'Americium'
+        title: 'Americium'
+        part1: 'Americium is a synthetic radioactive actinide used in ionization smoke detectors and research.'
+    curium:
+        label: 'Curium'
+        title: 'Curium'
+        part1: 'Curium is a synthetic radioactive actinide produced in nuclear reactions.'
+    berkelium:
+        label: 'Berkelium'
+        title: 'Berkelium'
+        part1: 'Berkelium is a synthetic radioactive actinide first produced in California.'
+    californium:
+        label: 'Californium'
+        title: 'Californium'
+        part1: 'Californium is a synthetic radioactive actinide used as an intense neutron source.'
+    einsteinium:
+        label: 'Einsteinium'
+        title: 'Einsteinium'
+        part1: 'Einsteinium is a synthetic radioactive actinide produced in extremely small quantities.'
+    fermium:
+        label: 'Fermium'
+        title: 'Fermium'
+        part1: 'Fermium is a synthetic radioactive actinide discovered in the debris of a thermonuclear explosion.'
+    mendelevium:
+        label: 'Mendelevium'
+        title: 'Mendelevium'
+        part1: 'Mendelevium is a synthetic radioactive actinide produced atom by atom in particle accelerators.'
+    nobelium:
+        label: 'Nobelium'
+        title: 'Nobelium'
+        part1: 'Nobelium is a synthetic radioactive actinide produced in particle accelerators.'
+    lawrencium:
+        label: 'Lawrencium'
+        title: 'Lawrencium'
+        part1: 'Lawrencium is a synthetic radioactive actinide produced in particle accelerators.'
+    rutherfordium:
+        label: 'Rutherfordium'
+        title: 'Rutherfordium'
+        part1: 'Rutherfordium is a synthetic radioactive element with no stable isotopes.'
+    dubnium:
+        label: 'Dubnium'
+        title: 'Dubnium'
+        part1: 'Dubnium is a synthetic radioactive element produced in nuclear reactions.'
+    seaborgium:
+        label: 'Seaborgium'
+        title: 'Seaborgium'
+        part1: 'Seaborgium is a synthetic radioactive element produced in particle accelerators.'
+    bohrium:
+        label: 'Bohrium'
+        title: 'Bohrium'
+        part1: 'Bohrium is a synthetic radioactive element produced in particle accelerators.'
+    hassium:
+        label: 'Hassium'
+        title: 'Hassium'
+        part1: 'Hassium is a synthetic radioactive element produced in nuclear reactions.'
+    meitnerium:
+        label: 'Meitnerium'
+        title: 'Meitnerium'
+        part1: 'Meitnerium is a synthetic radioactive element produced atom by atom.'
+    darmstadtium:
+        label: 'Darmstadtium'
+        title: 'Darmstadtium'
+        part1: 'Darmstadtium is a synthetic radioactive element produced in particle accelerators.'
+    roentgenium:
+        label: 'Roentgenium'
+        title: 'Roentgenium'
+        part1: 'Roentgenium is a synthetic radioactive element produced in particle accelerators.'
+    copernicium:
+        label: 'Copernicium'
+        title: 'Copernicium'
+        part1: 'Copernicium is a synthetic radioactive element produced in particle accelerators.'
+    nihonium:
+        label: 'Nihonium'
+        title: 'Nihonium'
+        part1: 'Nihonium is a synthetic radioactive element first produced by a Japanese research team.'
+    flerovium:
+        label: 'Flerovium'
+        title: 'Flerovium'
+        part1: 'Flerovium is a synthetic radioactive element produced in particle accelerators.'
+    moscovium:
+        label: 'Moscovium'
+        title: 'Moscovium'
+        part1: 'Moscovium is a synthetic radioactive element produced in nuclear reactions.'
+    livermorium:
+        label: 'Livermorium'
+        title: 'Livermorium'
+        part1: 'Livermorium is a synthetic radioactive element produced in particle accelerators.'
+    tennessine:
+        label: 'Tennessine'
+        title: 'Tennessine'
+        part1: 'Tennessine is a synthetic radioactive halogen produced in nuclear reactions.'
+    oganesson:
+        label: 'Oganesson'
+        title: 'Oganesson'
+        part1: 'Oganesson is a synthetic radioactive element and the heaviest element currently known.'

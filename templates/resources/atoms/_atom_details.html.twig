@@ -1,0 +1,3 @@
+{% if atomKey is defined and atomKey is not empty %}
+    {{ ('atoms.' ~ atomKey ~'.part1')|trans([], 'atoms') }}
+{% endif %}

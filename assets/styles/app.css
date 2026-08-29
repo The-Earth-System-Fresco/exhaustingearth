@@ -25,10 +25,11 @@
 :root {
     --theme-black: #02020b;
     --theme-black-alt: #12121b;
+    --theme-black-translucent: rgba(0, 0, 0, 0.65);
     --theme-white: #fbfbff;
     --theme-white-alt: #ffffff;
     --theme-neutral-light: #e5e7eb;
-    --theme-neutral-medium: #9ca3af;
+    --theme-neutral-medium: #767b85;
     --theme-neutral-dark: #1f2937;
     --theme-neutral-dark-alt: #111827;
     --theme-neutral-dark-translucent: rgba(20, 20, 20, 0.25);
@@ -65,10 +66,13 @@ html {
     height: 100%;
     overflow-x: hidden;
     word-break: break-word;
+    background: radial-gradient(circle at 50% 50%, #050515 0%, #02020b 65%, #02020b 100%);
 }
 
 body {
-    background: radial-gradient(circle at 50% 50%, #050515 0%, #02020b 65%, #02020b 100%);
+    background-image: url('../images/earth.jpg');
+    background-size: cover;
+    background-position: center bottom;
     color: var(--theme-white);
     font-style: normal;
     font-weight: normal;
@@ -81,12 +85,19 @@ body {
     text-rendering: geometricPrecision;
 }
 
+.shadow-background {
+    background-color: var(--theme-black-translucent);
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
 a {
-    color: var(--theme-yellow);
+    color: var(--theme-yellow-alt);
 }
 
 a:hover {
-    color: var(--theme-yellow-alt);
+    color: var(--theme-yellow);
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -374,6 +385,11 @@ select:focus,
     box-shadow: none !important;
     height: 3em;
     width: 100%;
+}
+
+.footer-row {
+    background-color: var(--theme-black-translucent);
+    padding-top: 1em;
 }
 
 .table {
@@ -902,8 +918,10 @@ table ul {
 
 .element-card:hover,
 .element-card:focus {
+    background-color: var(--theme-neutral-light);
+    color: var(--theme-neutral-dark);
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, .08);
+    box-shadow: 0 6px 16px var(--theme-neutral-medium);
 }
 
 .atomic-number {
@@ -921,6 +939,110 @@ table ul {
 .name {
     font-size: .8rem;
     opacity: .9;
+}
+
+.source-card {
+    background-color: var(--theme-neutral-dark-translucent-alt);
+    border: 1px solid var(--theme-neutral-medium);
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.source-card:hover {
+    background-color: var(--theme-black-translucent);
+    border-color: var(--theme-neutral-light);
+    box-shadow: 0 6px 16px -10px var(--theme-neutral-medium);
+}
+
+.atom-chip-neutral {
+    background-color: var(--theme-neutral-dark);
+    color: var(--theme-neutral-medium);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: .85rem;
+}
+
+.atom-chip {
+    color: var(--theme-neutral-dark);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: .85rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.atom-overview {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+    width: 100%;
+}
+
+.atom-crustal {
+    padding: 6px 10px;
+    border-radius: 8px;
+    color: var(--theme-neutral-dark);
+    width: fit-content;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.atom-line {
+    font-weight: 700;
+    font-size: 1.15rem;
+}
+
+.atom-meta-line {
+    font-size: .95rem;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background-color: var(--theme-neutral-dark);
+    color: var(--theme-blue);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.atom-meta-line h6, .atom-crustal h6 {
+    margin: 0 0 0.25em 0;
+    padding: 0.05em 0;
+    text-transform: uppercase;
+}
+
+.atom-source-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--theme-neutral-medium);
+    padding-bottom: 0.75em;
+    margin-bottom: 0.55em;
+}
+
+.atom-years {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.flag {
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+.atom-sources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 14px;
+    margin-top: 8px;
 }
 
 @keyframes bright-flash {

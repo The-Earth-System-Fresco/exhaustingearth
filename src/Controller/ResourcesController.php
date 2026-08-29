@@ -23,7 +23,7 @@ final class ResourcesController extends AbstractController
         return $this->render('resources/atoms/atom.html.twig', [
             'atomKey'    => $atomKey,
             'atom'       => MendeleevTable::getAtom($atomKey),
-            'title'      => $translator->trans('front.nav.resources.atoms.' . $atomKey . '.label'),
+            'title'      => $translator->trans('atoms.' . $atomKey . '.label', [], 'atoms'),
             'breadcrumb' => [
                 [
                     'link'  => $this->generateUrl('home'),
@@ -41,8 +41,8 @@ final class ResourcesController extends AbstractController
                     'title' => $translator->trans('front.nav.resources.atoms.title'),
                 ],
                 [
-                    'text'  => $translator->trans('front.nav.resources.atoms.' . $atomKey . '.label'),
-                    'title' => $translator->trans('front.nav.resources.atoms.' . $atomKey . '.title'),
+                    'text'  => $translator->trans('atoms.' . $atomKey . '.label', [], 'atoms'),
+                    'title' => $translator->trans('atoms.' . $atomKey . '.title', [], 'atoms'),
                 ],
             ],
         ]);

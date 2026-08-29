@@ -1,3 +1,76 @@
-{% if atomKey is defined %}
-    {{ atomKey }}
+{% if atomKey is defined and atom is defined and atomKey is not empty and atom is not empty %}
+    <div class="atom-overview">
+        <div class="atom-line flex flex-col lg:flex-row gap-2 justify-around my-10">
+            <div role="listitem"
+                 class="element-card w-40"
+                 title="{{ ('front.nav.resources.atoms.' ~ atom.key ~ '.title')|trans }}">
+                <span class="atomic-number">{{ atom.atomicNumber }}</span>
+                <span class="symbol">{{ atom.symbol }}</span>
+                <span class="name">{{ ('atoms.' ~ atomKey ~ '.label')|trans({}, 'atoms') ?: atom.nameEn }}</span>
+            </div>
+            <div class="atom-crustal" style="background-color: {{ atomKey|rarity_color }};">
+                <h6>{{ 'resources.crustal_abundance'|trans({}, 'resources') is same as(false) ? 'Crustal abundance' : ('resources.crustal_abundance'|trans({}, 'resources')) }}</h6>
+                <strong>{{ atom.crustalAbundance }}%</strong>
+            </div>
+            <div class="atom-meta-line">
+                {# Occurrence translated by key, fallback to raw value #}
+                <h6>{{ 'resources.occurence.label'|trans({}, 'resources') }}</h6>
+                <strong>{{ ('resources.occurence.' ~ atom.occurence)|trans({}, 'resources') ?: atom.occurence }}</strong>
+            </div>
+            <div class="atom-meta-line">
+                <h6>{{ 'resources.extraction_trend.label'|trans({}, 'resources') }}</h6>
+                <strong>
+                    {% if atom.tons_extracted is not null %}
+                        {{ atom.tons_extracted|number_format(0, '.', ' ') }} t ({{ atom.tons_period }})
+                    {% else %}
+                        {{ 'resources.no_data'|trans({}, 'resources') }}
+                    {% endif %}
+                    ({{ ('resources.extraction_trend.' ~ atom.extraction_trend)|trans({}, 'resources') ?: atom.extraction_trend }})
+                </strong>
+            </div>
+            <div class="atom-meta-line">
+                <h6>{{ 'resources.ore_trade_trend.label'|trans({}, 'resources') }}</h6>
+                <strong>
+                    {{ ('resources.ore_trade_trend.' ~ atom.ore_trade_trend)|trans({}, 'resources') ?: atom.ore_trade_trend }}
+                    ({{ ('resources.extraction_reliability.' ~ atom.extraction_reliability)|trans({}, 'resources') ?: atom.extraction_reliability }})
+                </strong>
+            </div>
+        </div>
+
+        {# Responsive grid of sources (flag + full name + yearly chips) #}
+        {% set sourceKeys = ['eudggrow','usgsnmic','chinasdr','indiamom','japanaist','canadagoc','ukbgs','ieagcmo'] %}
+        <div class="atom-sources-grid">
+            {% for s in sourceKeys %}
+                {% set dataset = attribute(atom, s) is defined ? attribute(atom, s) : {} %}
+                {% set meta = source_meta(s) %}
+                <div class="source-card">
+                    <div class="atom-source-title">
+                        <span class="flag" aria-hidden="true">{{ meta.flag }}</span>
+                        <span>{{ meta.name }}</span>
+                    </div>
+
+                    {% if dataset is iterable and dataset|length > 0 %}
+                        {% set years = dataset|keys|sort|reverse %}
+                        <div class="atom-years">
+                            {% for y in years %}
+                                {% set v = attribute(dataset, y) %}
+                                {% if v == 'N/A' %}
+                                    <span class="atom-chip-neutral">{{ y }}: {{ v }}</span>
+                                {% else %}
+                                    <span class="atom-chip" style="background-color: {{ v|risk_color }};">
+                                        {{ y }}: {{ v }}
+                                    </span>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="atom-years">{{ 'resources.no_data'|trans({}, 'resources') is same as(false) ? 'No data' : ('resources.no_data'|trans({}, 'resources')) }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    {{ dump(atomKey) }}
+    {{ dump(atom) }}
 {% endif %}
