@@ -1,4 +1,58 @@
 {% extends 'front_layout.html.twig' %}
 
 {% block body %}
+    <section class="intro-text">
+        <span class="absolute -top-0 -left-0 w-8 h-8 border-l-2 border-t-2 shadow-md border-gray-600"></span>
+        <p>
+            {{ 'front.resources.intro1'|trans({}, 'resources') }}
+        </p>
+        <ul>
+            <li>
+                {{ 'front.resources.intro2'|trans({}, 'resources') }}
+            <li>
+                {{ 'front.resources.intro3'|trans({}, 'resources') }}
+            </li>
+        </ul>
+        <span class="absolute -bottom-0 -right-0 w-8 h-8 border-r-2 border-b-2 shadow-md border-gray-600"></span>
+    </section>
+
+    <section class="subpart-chooser">
+        <nav class="diagonal-strip" role="navigation" aria-label="{{ 'front.nav.resources.title'|trans }}">
+            <a class="diagonal-slice"
+               href="{{ path('resources_energy_flows_index') }}"
+               aria-label="{{ 'front.nav.resources.energyflows.title'|trans }}"
+               style="--bg: url('{{ asset('images/energy-flows.jpg') }}')">
+                <span class="slice-content">
+                    <span class="slice-label">{{ 'front.nav.resources.energyflows.label'|trans }}</span>
+                </span>
+            </a>
+
+            <a class="diagonal-slice"
+               href="{{ path('resources_atoms_index') }}"
+               aria-label="{{ 'front.nav.resources.atoms.title'|trans }}"
+               style="--bg: url('{{ asset('images/atoms.jpg') }}')">
+                <span class="slice-content">
+                    <span class="slice-label">{{ 'front.nav.resources.atoms.label'|trans }}</span>
+                </span>
+            </a>
+
+            <a class="diagonal-slice"
+               href="{{ path('resources_inorganic_compounds_minerals_index') }}"
+               aria-label="{{ 'front.nav.resources.inorganic_compounds_minerals.title'|trans }}"
+               style="--bg: url('{{ asset('images/inorganic-and-mineral.jpg') }}')">
+                <span class="slice-content">
+                    <span class="slice-label">{{ 'front.nav.resources.inorganic_compounds_minerals.label'|trans }}</span>
+                </span>
+            </a>
+
+            <a class="diagonal-slice"
+               href="{{ path('resources_organic_compounds_biological_index') }}"
+               aria-label="{{ 'front.nav.resources.organic_compounds_biological.title'|trans }}"
+               style="--bg: url('{{ asset('images/organic.jpg') }}')">
+                <span class="slice-content">
+                    <span class="slice-label">{{ 'front.nav.resources.organic_compounds_biological.label'|trans }}</span>
+                </span>
+            </a>
+        </nav>
+    </section>
 {% endblock %}

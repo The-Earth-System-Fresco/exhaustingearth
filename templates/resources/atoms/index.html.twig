@@ -1,7 +1,17 @@
 {% extends 'front_layout.html.twig' %}
 
 {% block body %}
-    <div class="periodic-wrapper">
+    <div class="text-center">
+        <div class="source-card my-8">
+            <div class="atom-source-title">
+                <h4>{{ 'resources.atoms.intro1'|trans({}, 'resources')|raw }}</h4>
+            </div>
+            <p>{{ 'resources.atoms.intro2'|trans({}, 'resources')|raw }}</p>
+            <p>{{ 'resources.atoms.intro3'|trans({}, 'resources')|raw }}</p>
+            <p>{{ 'resources.atoms.intro4'|trans({}, 'resources')|raw }}</p>
+        </div>
+    </div>
+    <div class="periodic-wrapper w-full">
     {% if atoms is defined and atoms|length %}
         {% set currentPeriod = -1 %}
         {% for atom in atoms|sort((a, b) => a.atomicNumber <=> b.atomicNumber) %}
@@ -9,18 +19,20 @@
                 {% if currentPeriod != -1 %}
                     </div>
                 {% endif %}
-                <h2 class="period-title">Period {{ atom.period }}</h2>
+                <h2 class="period-title">{{ 'resources.period'|trans({'{period}': atom.period}, 'resources') }}</h2>
                 <div class="period-grid" role="list">
                 {% set currentPeriod = atom.period %}
             {% endif %}
 
             <a role="listitem"
-               class="element-card"
+               class="element-card cap-{{ atom.key|global_rarity_color }} criticality-{{ atom.key|criticality_color }}"
                href="{{ path('resources_atoms_atom', {'atomKey': atom.key}) }}"
                title="{{ ('atoms.' ~ atom.key ~ '.title')|trans({}, 'atoms') ?: atom.nameEn }}">
                 <span class="atomic-number">{{ atom.atomicNumber }}</span>
                 <span class="symbol">{{ atom.symbol }}</span>
-                <span class="name">{{ ('atoms.' ~ atom.key ~ '.label')|trans({}, 'atoms') ?: atom.nameEn }}</span>
+                <span class="name">{{ ('atoms.' ~ atom.key ~ '.label')|trans({}, 'atoms') ?: atom.nameEn }}
+                    <span class="text-xs float-right">{{ atom.key|presence_emojis }}</span>
+                </span>
             </a>
         {% endfor %}
     {% endif %}

@@ -1,3 +1,15 @@
 {% if atomKey is defined and atomKey is not empty %}
-    {{ ('atoms.' ~ atomKey ~'.part1')|trans([], 'atoms') }}
+    <div class="atom-sources-grid w-full">
+        <div class="source-card w-full">
+            <div class="atom-source-title">
+                <span class="flag" aria-hidden="true">{{ 'resources.summary'|trans({}, 'resources') }}</span>
+            </div>
+            <div class="atom-years">
+                {{ ('atoms.' ~ atomKey ~'.part1')|trans([], 'atoms') }}
+            </div>
+
+            {{ dump(atomKey) }}
+            {{ dump(atom) }}
+        </div>
+    </div>
 {% endif %}

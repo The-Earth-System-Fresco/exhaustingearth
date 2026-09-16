@@ -1,15 +1,36 @@
 resources:
     no_data: 'N/A'
-    crustal_abundance: 'Crustal Abundance'
+    crustal_abundance: '⛏️ Crustal Abundance'
+    oceanic_abundance: '🌊 Oceanic Abundance'
+    atmospheric_abundance: '💨 Atmospheric Abundance'
+    summary: 'Summary'
     occurence:
         label: 'Occurence'
-        natural: 'Natural'
+        natural: '🌍 Naturally Found'
+        synthetic: '👩🏽‍🔬 Synthetic Only'
     extraction_trend:
         label: 'Extraction Trend / Volume'
-        stable: 'Stable'
+        stable: 'Stable 〰️'
+        rising: '📈 Rising'
+        falling: 'Falling 📉'
     ore_trade_trend:
         label: 'Ore Trade Trend'
-        stable: 'Stable'
+        stable: 'Stable 〰️'
+        rising: '📈 Rising'
+        falling: '📉 Falling'
     extraction_reliability:
         label: 'Extraction Reliability'
+        average: 'Average Reliability'
         high: 'High Reliability'
+        low: 'Low Reliability'
+    period: 'Period {period}'
+    atoms:
+        intro1: 'This is the whole Mendeleev Table of Elements, as we know it today.'
+        intro2: 'It''s a table of all the elements in the periodic table, arranged by period for readability.'
+        intro3: 'The colors represent their rarity on Earth, from <span class="chip-green px-2 py-1">green</span> to <span class="chip-red px-2 py-1">red</span>.'
+        intro4: 'The danger (⚠️) symbol means that the element is starting to be marked as a critical element by strategic councils for materials. Click on the element to learn more.'
+front:
+    resources:
+        intro1: 'There could be many ways to divide physics into parts and supbarts. We made the choice as follows:'
+        intro2: 'The physical universe can be described in terms of fields, particles, interactions, and energy; energy is a fundamental property of physical states and plays a role at every level of matter''s structure.'
+        intro3: 'As as consequence, we have divided the universe into four fields: energy flows (understood as the movement of energy from one place to another), atoms (as pivot base bricks for building higher-level structures), inorganic compounds and minerals (the building blocks of our activities), and organic compounds and biological molecules (the building blocks of life).'

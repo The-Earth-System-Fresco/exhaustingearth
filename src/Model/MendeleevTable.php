@@ -7,6 +7,39 @@ namespace App\Model;
 final class MendeleevTable
 {
     /**
+     * Returns the generic, grouped rarity of an atom on Earth's crust.
+     *
+     * @param string $elementKey
+     * @param string $location
+     *
+     * @return string
+     */
+    public static function getAbundanceRarityColor(string $elementKey, string $location): string
+    {
+        if (! in_array($location, ['crust', 'ocean', 'atmosphere'], true)) {
+            $location = 'crust';
+        }
+
+        $index = match ($location) {
+            'ocean'      => 'oceanicAbundance',
+            'atmosphere' => 'atmosphericAbundance',
+            default      => 'crustalAbundance'
+        };
+
+        if (! self::isValidAtomKey($elementKey)) {
+            return 'white';
+        }
+
+        return match (true) {
+            self::getAtom($elementKey)[$index] <= 0.001 => 'red',
+            self::getAtom($elementKey)[$index] <= 0.01  => 'orange',
+            self::getAtom($elementKey)[$index] <= 0.1   => 'yellow',
+            self::getAtom($elementKey)[$index] <= 1.0   => 'teal',
+            default                                     => 'green',
+        };
+    }
+
+    /**
      * Retrieves the data for a specific atom based on the provided key.
      *
      * @param string $atomKey the key representing the atom to retrieve
@@ -17,6 +50,8 @@ final class MendeleevTable
      *     symbol: string,
      *     atomicNumber: int,
      *     crustalAbundance: float,
+     *     oceanicAbundance: float,
+     *     atmosphericAbundance: float,
      *     period: int,
      *     occurence: string,
      *     tons_extracted: int|null,
@@ -28,23 +63,50 @@ final class MendeleevTable
      *     extraction_reliability: 'average'|'high'|'low',
      *     eudggrow: array<empty>|array<string, string>,
      *     usgsnmic: array<empty>|array<string, string>,
-     *     chinasdr: array<array-key, string>|array<empty>,
+     *     chinasdr: array<empty>|array<string, string>,
      *     indiamom: array<empty>|array<string, string>,
      *     japanaist: array<empty>|array<string, string>,
      *     canadagoc: array<empty>|array<string, string>,
      *     ukbgs: array<empty>|array<string, string>,
      *     ieagcmo: array<empty>|array<string, string>
      * } An associative array containing atom information such as name, symbol, atomic number,
-     *               crustal abundance, period, occurrence, and various related data sources with respective values
+     *               crustal, oceanic and atmospheric abundances, period, occurrence, and various related data sources with respective values
      */
     public static function getAtom(string $atomKey): array
     {
-        return self::getAtoms()[$atomKey] ?? [
+        /** @var array{
+         *     nameEn: string,
+         *     key: string,
+         *     symbol: string,
+         *     atomicNumber: int,
+         *     crustalAbundance: float,
+         *     oceanicAbundance: float,
+         *     atmosphericAbundance: float,
+         *     period: int,
+         *     occurence: string,
+         *     tons_extracted: int|null,
+         *     tons_period: string,
+         *     extraction_trend: 'falling'|'rising'|'stable',
+         *     ore_trade_trend: 'falling'|'rising'|'stable',
+         *     extraction_reliability: 'average'|'high'|'low',
+         *     eudggrow: array<empty>|array<string, string>,
+         *     usgsnmic: array<empty>|array<string, string>,
+         *     chinasdr: array<empty>|array<string, string>,
+         *     indiamom: array<empty>|array<string, string>,
+         *     japanaist: array<empty>|array<string, string>,
+         *     canadagoc: array<empty>|array<string, string>,
+         *     ukbgs: array<empty>|array<string, string>,
+         *     ieagcmo: array<empty>|array<string, string>
+         * } $base
+         */
+        $base = [
             'nameEn'                 => '',
             'key'                    => '',
             'symbol'                 => '',
             'atomicNumber'           => 0,
             'crustalAbundance'       => 0.0,
+            'oceanicAbundance'       => 0.0,
+            'atmosphericAbundance'   => 0.0,
             'period'                 => 0,
             'occurence'              => '',
             'tons_extracted'         => null,
@@ -61,6 +123,15 @@ final class MendeleevTable
             'ukbgs'                  => [],
             'ieagcmo'                => [],
         ];
+
+        $atoms = self::getAtoms();
+
+        if (! isset($atoms[$atomKey])) {
+            return $base;
+        }
+
+        // Merge defaults to ensure all keys exist for every atom
+        return array_merge($base, $atoms[$atomKey]);
     }
 
     /**
@@ -78,11 +149,18 @@ final class MendeleevTable
      *     symbol: string,
      *     atomicNumber: int,
      *     crustalAbundance: float,
+     *     oceanicAbundance: float,
+     *     atmosphericAbundance: float,
      *     period: int,
      *     occurence: string,
+     *     tons_extracted: int|null,
+     *     tons_period: string,
+     *     extraction_trend: 'falling'|'rising'|'stable',
+     *     ore_trade_trend: 'falling'|'rising'|'stable',
+     *     extraction_reliability: 'average'|'high'|'low',
      *     eudggrow: array<empty>|array<string, string>,
      *     usgsnmic: array<empty>|array<string, string>,
-     *     chinasdr: array<array-key, string>|array<empty>,
+     *     chinasdr: array<empty>|array<string, string>,
      *     indiamom: array<empty>|array<string, string>,
      *     japanaist: array<empty>|array<string, string>,
      *     canadagoc: array<empty>|array<string, string>,
@@ -92,7 +170,7 @@ final class MendeleevTable
      */
     public static function getAtoms(): array
     {
-        return [
+        $atoms = [
             'hydrogen'      => [
                 'nameEn'                 => 'Hydrogen',
                 'key'                    => 'hydrogen',
@@ -135,7 +213,7 @@ final class MendeleevTable
                 'japanaist'              => ['2020' => 'N/A'],
                 'canadagoc'              => ['2021' => 'N/A'],
                 'ukbgs'                  => ['2024' => 'N/A'],
-                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A'],
+                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2026' => 'low'],
             ],
             'lithium'       => [
                 'nameEn'                 => 'Lithium',
@@ -179,7 +257,7 @@ final class MendeleevTable
                 'japanaist'              => ['2015' => 'N/A'],
                 'canadagoc'              => ['2024' => 'N/A'],
                 'ukbgs'                  => ['2024' => 'N/A'],
-                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'N/A'],
+                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'low'],
             ],
             'boron'         => [
                 'nameEn'                 => 'Boron',
@@ -223,7 +301,7 @@ final class MendeleevTable
                 'japanaist'              => ['2015' => 'N/A'],
                 'canadagoc'              => ['2024' => 'N/A'],
                 'ukbgs'                  => ['2024' => 'high'],
-                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'high'],
+                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'medium'],
             ],
             'nitrogen'      => [
                 'nameEn'                 => 'Nitrogen',
@@ -245,7 +323,7 @@ final class MendeleevTable
                 'japanaist'              => ['2015' => 'N/A'],
                 'canadagoc'              => ['2024' => 'N/A'],
                 'ukbgs'                  => ['2024' => 'N/A'],
-                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'N/A'],
+                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'low'],
             ],
             'oxygen'        => [
                 'nameEn'                 => 'Oxygen',
@@ -311,7 +389,7 @@ final class MendeleevTable
                 'japanaist'              => ['2015' => 'N/A'],
                 'canadagoc'              => ['2024' => 'N/A'],
                 'ukbgs'                  => ['2024' => 'N/A'],
-                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'N/A'],
+                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'low'],
             ],
             'sodium'        => [
                 'nameEn'                 => 'Sodium',
@@ -399,7 +477,7 @@ final class MendeleevTable
                 'japanaist'              => ['2015' => 'N/A'],
                 'canadagoc'              => ['2024' => 'high'],
                 'ukbgs'                  => ['2024' => 'high'],
-                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'N/A'],
+                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'low'],
             ],
             'phosphorus'    => [
                 'nameEn'                 => 'Phosphorus',
@@ -465,7 +543,7 @@ final class MendeleevTable
                 'japanaist'              => ['2015' => 'N/A'],
                 'canadagoc'              => ['2024' => 'N/A'],
                 'ukbgs'                  => ['2024' => 'N/A'],
-                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'N/A'],
+                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'low'],
             ],
             'argon'         => [
                 'nameEn'                 => 'Argon',
@@ -575,7 +653,7 @@ final class MendeleevTable
                 'japanaist'              => ['2015' => 'N/A'],
                 'canadagoc'              => ['2024' => 'high'],
                 'ukbgs'                  => ['2024' => 'high'],
-                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'N/A'],
+                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'medium'],
             ],
             'vanadium'      => [
                 'nameEn'                 => 'Vanadium',
@@ -597,7 +675,7 @@ final class MendeleevTable
                 'japanaist'              => ['2015' => 'N/A'],
                 'canadagoc'              => ['2024' => 'high'],
                 'ukbgs'                  => ['2024' => 'high'],
-                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'N/A'],
+                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'medium'],
             ],
             'chromium'      => [
                 'nameEn'                 => 'Chromium',
@@ -685,7 +763,7 @@ final class MendeleevTable
                 'japanaist'              => ['2015' => 'average'],
                 'canadagoc'              => ['2024' => 'high'],
                 'ukbgs'                  => ['2024' => 'high'],
-                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'high'],
+                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'medium'],
             ],
             'nickel'        => [
                 'nameEn'                 => 'Nickel',
@@ -707,7 +785,7 @@ final class MendeleevTable
                 'japanaist'              => ['2015' => 'average'],
                 'canadagoc'              => ['2024' => 'high'],
                 'ukbgs'                  => ['2024' => 'high'],
-                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'N/A'],
+                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'medium'],
             ],
             'copper'        => [
                 'nameEn'                 => 'Copper',
@@ -773,7 +851,7 @@ final class MendeleevTable
                 'japanaist'              => ['2015' => 'N/A'],
                 'canadagoc'              => ['2024' => 'high'],
                 'ukbgs'                  => ['2024' => 'high'],
-                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'high'],
+                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'medium'],
             ],
             'germanium'     => [
                 'nameEn'                 => 'Germanium',
@@ -817,7 +895,7 @@ final class MendeleevTable
                 'japanaist'              => ['2015' => 'N/A'],
                 'canadagoc'              => ['2024' => 'N/A'],
                 'ukbgs'                  => ['2024' => 'N/A'],
-                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'N/A'],
+                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'low'],
             ],
             'selenium'      => [
                 'nameEn'                 => 'Selenium',
@@ -883,7 +961,7 @@ final class MendeleevTable
                 'japanaist'              => ['2015' => 'N/A'],
                 'canadagoc'              => ['2024' => 'N/A'],
                 'ukbgs'                  => ['2024' => 'N/A'],
-                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'N/A'],
+                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'low'],
             ],
             'rubidium'      => [
                 'nameEn'                 => 'Rubidium',
@@ -993,7 +1071,7 @@ final class MendeleevTable
                 'japanaist'              => ['2015' => 'extreme'],
                 'canadagoc'              => ['2024' => 'high'],
                 'ukbgs'                  => ['2024' => 'high'],
-                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'N/A'],
+                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'low'],
             ],
             'molybdenum'    => [
                 'nameEn'                 => 'Molybdenum',
@@ -1015,7 +1093,7 @@ final class MendeleevTable
                 'japanaist'              => ['2015' => 'average'],
                 'canadagoc'              => ['2024' => 'N/A'],
                 'ukbgs'                  => ['2024' => 'N/A'],
-                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'N/A'],
+                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'low'],
             ],
             'technetium'    => [
                 'nameEn'                 => 'Technetium',
@@ -1125,7 +1203,7 @@ final class MendeleevTable
                 'japanaist'              => ['2015' => 'average'],
                 'canadagoc'              => ['2024' => 'N/A'],
                 'ukbgs'                  => ['2024' => 'N/A'],
-                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'N/A'],
+                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'low'],
             ],
             'cadmium'       => [
                 'nameEn'                 => 'Cadmium',
@@ -1147,7 +1225,7 @@ final class MendeleevTable
                 'japanaist'              => ['2015' => 'N/A'],
                 'canadagoc'              => ['2024' => 'N/A'],
                 'ukbgs'                  => ['2024' => 'N/A'],
-                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'N/A'],
+                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'low'],
             ],
             'indium'        => [
                 'nameEn'                 => 'Indium',
@@ -1169,7 +1247,7 @@ final class MendeleevTable
                 'japanaist'              => ['2015' => 'low'],
                 'canadagoc'              => ['2024' => 'high'],
                 'ukbgs'                  => ['2024' => 'high'],
-                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'N/A'],
+                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'low'],
             ],
             'tin'           => [
                 'nameEn'                 => 'Tin',
@@ -1213,7 +1291,7 @@ final class MendeleevTable
                 'japanaist'              => ['2015' => 'N/A'],
                 'canadagoc'              => ['2024' => 'high'],
                 'ukbgs'                  => ['2024' => 'high'],
-                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'N/A'],
+                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'low'],
             ],
             'tellurium'     => [
                 'nameEn'                 => 'Tellurium',
@@ -1235,7 +1313,7 @@ final class MendeleevTable
                 'japanaist'              => ['2015' => 'N/A'],
                 'canadagoc'              => ['2024' => 'high'],
                 'ukbgs'                  => ['2024' => 'high'],
-                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'high'],
+                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'medium'],
             ],
             'iodine'        => [
                 'nameEn'                 => 'Iodine',
@@ -1345,7 +1423,7 @@ final class MendeleevTable
                 'japanaist'              => ['2015' => 'N/A'],
                 'canadagoc'              => ['2024' => 'N/A'],
                 'ukbgs'                  => ['2024' => 'high'],
-                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'high'],
+                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'low'],
             ],
             'cerium'        => [
                 'nameEn'                 => 'Cerium',
@@ -1367,7 +1445,7 @@ final class MendeleevTable
                 'japanaist'              => ['2015' => 'N/A'],
                 'canadagoc'              => ['2024' => 'N/A'],
                 'ukbgs'                  => ['2024' => 'high'],
-                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'high'],
+                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'low'],
             ],
             'praseodymium'  => [
                 'nameEn'                 => 'Praseodymium',
@@ -1477,7 +1555,7 @@ final class MendeleevTable
                 'japanaist'              => ['2015' => 'N/A'],
                 'canadagoc'              => ['2024' => 'N/A'],
                 'ukbgs'                  => ['2024' => 'high'],
-                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'high'],
+                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'low'],
             ],
             'gadolinium'    => [
                 'nameEn'                 => 'Gadolinium',
@@ -1499,7 +1577,7 @@ final class MendeleevTable
                 'japanaist'              => ['2015' => 'N/A'],
                 'canadagoc'              => ['2024' => 'N/A'],
                 'ukbgs'                  => ['2024' => 'high'],
-                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'high'],
+                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'low'],
             ],
             'terbium'       => [
                 'nameEn'                 => 'Terbium',
@@ -1697,7 +1775,7 @@ final class MendeleevTable
                 'japanaist'              => ['2015' => 'low'],
                 'canadagoc'              => ['2024' => 'high'],
                 'ukbgs'                  => ['2024' => 'high'],
-                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'N/A'],
+                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'low'],
             ],
             'tungsten'      => [
                 'nameEn'                 => 'Tungsten',
@@ -1719,7 +1797,7 @@ final class MendeleevTable
                 'japanaist'              => ['2015' => 'high'],
                 'canadagoc'              => ['2024' => 'high'],
                 'ukbgs'                  => ['2024' => 'high'],
-                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'high'],
+                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'medium'],
             ],
             'rhenium'       => [
                 'nameEn'                 => 'Rhenium',
@@ -1741,7 +1819,7 @@ final class MendeleevTable
                 'japanaist'              => ['2015' => 'N/A'],
                 'canadagoc'              => ['2024' => 'N/A'],
                 'ukbgs'                  => ['2024' => 'high'],
-                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'N/A'],
+                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'medium'],
             ],
             'osmium'        => [
                 'nameEn'                 => 'Osmium',
@@ -1917,7 +1995,7 @@ final class MendeleevTable
                 'japanaist'              => ['2015' => 'N/A'],
                 'canadagoc'              => ['2024' => 'high'],
                 'ukbgs'                  => ['2024' => 'high'],
-                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'N/A'],
+                'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'low'],
             ],
             'polonium'      => [
                 'nameEn'                 => 'Polonium',
@@ -2690,28 +2768,52 @@ final class MendeleevTable
                 'ieagcmo'                => ['2023' => 'N/A', '2024' => 'N/A', '2025' => 'N/A', '2026' => 'N/A'],
             ],
         ];
-    }
 
-    /**
-     * Returns the generic, grouped rarity of an atom on Earth's crust.
-     *
-     * @param string $elementKey
-     *
-     * @return string
-     */
-    public static function getRarityColor(string $elementKey): string
-    {
-        if (self::isValidAtomKey($elementKey)) {
-            return 'white';
-        }
+        // Approximate abundances (%), widely cited values.
+        // Atmosphere values are per dry air by volume where applicable.
+        // Ocean composition values are approximate mass percentages in seawater.
+        return array_map(
+            static function (array $atom): array {
+                $oceanic = [
+                    'oxygen'     => 85.84,
+                    'hydrogen'   => 10.82,
+                    'chlorine'   => 1.94,
+                    'sodium'     => 1.08,
+                    'magnesium'  => 0.129,
+                    'sulfur'     => 0.091,
+                    'calcium'    => 0.04,
+                    'potassium'  => 0.039,
+                    'bromine'    => 0.0067,
+                    'carbon'     => 0.0028,
+                    'strontium'  => 0.0008,
+                    'boron'      => 0.0004,
+                    'silicon'    => 0.0003,
+                    'fluorine'   => 0.00013,
+                    'rubidium'   => 0.00012,
+                    'lithium'    => 0.000017,
+                    'iodine'     => 0.000006,
+                    'phosphorus' => 0.0000007,
+                ];
+                $atmospheric = [
+                    'nitrogen' => 78.084,
+                    'oxygen'   => 20.946,
+                    'argon'    => 0.934,
+                    'carbon'   => 0.041,
+                    'neon'     => 0.0018,
+                    'helium'   => 0.00052,
+                    'krypton'  => 0.000114,
+                    'xenon'    => 0.000009,
+                    'hydrogen' => 0.000055,
+                ];
+                $key = $atom['key'];
 
-        return match (true) {
-            self::getAtom($elementKey)['crustalAbundance'] <= 0.001 => 'red',
-            self::getAtom($elementKey)['crustalAbundance'] <= 0.01  => 'orange',
-            self::getAtom($elementKey)['crustalAbundance'] <= 0.1   => 'yellow',
-            self::getAtom($elementKey)['crustalAbundance'] <= 1.0   => 'teal',
-            default                                                 => 'green',
-        };
+                return array_merge($atom, [
+                    'atmosphericAbundance' => $atmospheric[$key] ?? 0.0,
+                    'oceanicAbundance'     => $oceanic[$key] ?? 0.0,
+                ]);
+            },
+            $atoms,
+        );
     }
 
     public static function isValidAtomKey(string $atomKey): bool

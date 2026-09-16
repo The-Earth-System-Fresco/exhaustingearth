@@ -22,7 +22,7 @@ atoms:
     carbon:
         label: 'Carbon'
         title: 'Carbon'
-        part1: 'Carbon is the fundamental element of organic chemistry and life.'
+        part1: 'Carbon is the fundamental element of organic chemistry and life. The main concern is the extraction of carbon in the form of graphite. (for carbon emissions, see "Pollution" section)'
     nitrogen:
         label: 'Nitrogen'
         title: 'Nitrogen'
@@ -47,10 +47,10 @@ atoms:
         label: 'Magnesium'
         title: 'Magnesium'
         part1: 'Magnesium is a light metal essential to many biological processes and found in chlorophyll.'
-    aluminium:
-        label: 'Aluminium'
-        title: 'Aluminium'
-        part1: 'Aluminium is a lightweight metal widely used in construction, transport and packaging.'
+    aluminum:
+        label: 'Aluminum'
+        title: 'Aluminum'
+        part1: 'Aluminum is a lightweight metal widely used in construction, transport and packaging.'
     silicon:
         label: 'Silicon'
         title: 'Silicon'
@@ -215,10 +215,10 @@ atoms:
         label: 'Xenon'
         title: 'Xenon'
         part1: 'Xenon is a rare noble gas used in specialized lighting, medical imaging and propulsion systems.'
-    caesium:
-        label: 'Caesium'
-        title: 'Caesium'
-        part1: 'Caesium is a highly reactive alkali metal used in atomic clocks and specialized technologies.'
+    cesium:
+        label: 'Cesium'
+        title: 'Cesium'
+        part1: 'Cesium is a highly reactive alkali metal used in atomic clocks and specialized technologies.'
     barium:
         label: 'Barium'
         title: 'Barium'

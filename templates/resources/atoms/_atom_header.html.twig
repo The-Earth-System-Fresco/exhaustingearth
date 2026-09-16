@@ -1,23 +1,34 @@
 {% if atomKey is defined and atom is defined and atomKey is not empty and atom is not empty %}
     <div class="atom-overview">
-        <div class="atom-line flex flex-col lg:flex-row gap-2 justify-around my-10">
+
+        <div class="atom-line flex flex-col lg:flex-row gap-2 justify-around mb-6 mt-10">
             <div role="listitem"
                  class="element-card w-40"
-                 title="{{ ('front.nav.resources.atoms.' ~ atom.key ~ '.title')|trans }}">
+                 title="{{ ('atoms.' ~ atom.key ~ '.title')|trans({}, 'atoms') }}">
                 <span class="atomic-number">{{ atom.atomicNumber }}</span>
                 <span class="symbol">{{ atom.symbol }}</span>
-                <span class="name">{{ ('atoms.' ~ atomKey ~ '.label')|trans({}, 'atoms') ?: atom.nameEn }}</span>
+                <span class="name">{{ ('atoms.' ~ atomKey ~ '.label')|trans({}, 'atoms') ?: atom.nameEn }} <span class="text-xs float-right">{{ atom.key|presence_emojis }}</span></span>
             </div>
-            <div class="atom-crustal" style="background-color: {{ atomKey|rarity_color }};">
-                <h6>{{ 'resources.crustal_abundance'|trans({}, 'resources') is same as(false) ? 'Crustal abundance' : ('resources.crustal_abundance'|trans({}, 'resources')) }}</h6>
-                <strong>{{ atom.crustalAbundance }}%</strong>
+            <div class="atom-abundance cap-{{ atomKey|abundance_rarity_color('crust') }}">
+                <h6>{{ 'resources.crustal_abundance'|trans({}, 'resources') is same as(false) ? 'resources.crustal_abundance'|trans({}, 'resources') : ('resources.crustal_abundance'|trans({}, 'resources')) }}</h6>
+                <strong>{{ atom.crustalAbundance|number_format(10, '.', '')|trim('0', 'right')|trim('.', 'right') }}%</strong>
             </div>
-            <div class="atom-meta-line">
+            <div class="atom-abundance cap-{{ atomKey|abundance_rarity_color('atmosphere') }}">
+                <h6>{{ 'resources.atmospheric_abundance'|trans({}, 'resources') is same as(false) ? 'resources.atmospheric_abundance'|trans({}, 'resources') : ('resources.atmospheric_abundance'|trans({}, 'resources')) }}</h6>
+                <strong>{{ atom.atmosphericAbundance|number_format(10, '.', '')|trim('0', 'right')|trim('.', 'right') }}%</strong>
+            </div>
+            <div class="atom-abundance cap-{{ atomKey|abundance_rarity_color('ocean') }}">
+                <h6>{{ 'resources.oceanic_abundance'|trans({}, 'resources') is same as(false) ? 'resources.oceanic_abundance'|trans({}, 'resources') : ('resources.oceanic_abundance'|trans({}, 'resources')) }}</h6>
+                <strong>{{ atom.oceanicAbundance|number_format(10, '.', '')|trim('0', 'right')|trim('.', 'right') }}%</strong>
+            </div>
+        </div>
+        <div class="atom-line flex flex-col lg:flex-row gap-4 justify-around mt-6 mb-10">
+            <div class="atom-meta-line cap-blue">
                 {# Occurrence translated by key, fallback to raw value #}
                 <h6>{{ 'resources.occurence.label'|trans({}, 'resources') }}</h6>
                 <strong>{{ ('resources.occurence.' ~ atom.occurence)|trans({}, 'resources') ?: atom.occurence }}</strong>
             </div>
-            <div class="atom-meta-line">
+            <div class="atom-meta-line cap-blue">
                 <h6>{{ 'resources.extraction_trend.label'|trans({}, 'resources') }}</h6>
                 <strong>
                     {% if atom.tons_extracted is not null %}
@@ -28,7 +39,7 @@
                     ({{ ('resources.extraction_trend.' ~ atom.extraction_trend)|trans({}, 'resources') ?: atom.extraction_trend }})
                 </strong>
             </div>
-            <div class="atom-meta-line">
+            <div class="atom-meta-line cap-blue">
                 <h6>{{ 'resources.ore_trade_trend.label'|trans({}, 'resources') }}</h6>
                 <strong>
                     {{ ('resources.ore_trade_trend.' ~ atom.ore_trade_trend)|trans({}, 'resources') ?: atom.ore_trade_trend }}
@@ -57,7 +68,7 @@
                                 {% if v == 'N/A' %}
                                     <span class="atom-chip-neutral">{{ y }}: {{ v }}</span>
                                 {% else %}
-                                    <span class="atom-chip" style="background-color: {{ v|risk_color }};">
+                                    <span class="atom-chip chip-{{ v|risk_color }}">
                                         {{ y }}: {{ v }}
                                     </span>
                                 {% endif %}
@@ -70,7 +81,4 @@
             {% endfor %}
         </div>
     </div>
-
-    {{ dump(atomKey) }}
-    {{ dump(atom) }}
 {% endif %}
