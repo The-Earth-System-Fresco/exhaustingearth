@@ -1,4 +1,67 @@
 {% extends 'front_layout.html.twig' %}
 
 {% block body %}
+    <section class="intro-text text-bg">
+        <span class="absolute -top-0 -left-0 w-8 h-8 border-l-2 border-t-2 shadow-md border-gray-600"></span>
+        <p>
+            {{ 'front.resources.energyflows.intro1'|trans({}, 'resources') }}
+        </p>
+        <ul>
+            <li>{{ 'front.resources.energyflows.gravitation.label'|trans({}, 'resources') }}</li>
+            <li>{{ 'front.resources.energyflows.cosmic_background_radiation.label'|trans({}, 'resources') }}</li>
+            <li>{{ 'front.resources.energyflows.nuclear_disintegration_fission_and_fusion.label'|trans({}, 'resources') }}</li>
+            <li>{{ 'front.resources.energyflows.star_radiation.label'|trans({}, 'resources') }}</li>
+            <li>{{ 'front.resources.energyflows.surface_geothermal.label'|trans({}, 'resources') }}</li>
+        </ul>
+        <span class="absolute -bottom-0 -right-0 w-8 h-8 border-r-2 border-b-2 shadow-md border-gray-600"></span>
+    </section>
+
+    <section class="subpart-chooser">
+        <nav class="diagonal-strip" role="navigation" aria-label="{{ 'front.resources.energyflows.title'|trans({}, 'resources') }}">
+            <a class="diagonal-slice"
+               href="{{ path('resources_energy_flows_gravitation') }}"
+               aria-label="{{ 'front.resources.energyflows.gravitation.title'|trans({}, 'resources') }}"
+               style="--bg: url('{{ asset('images/gravitation.png') }}')">
+                <span class="slice-content">
+                    <span class="slice-label">{{ 'front.resources.energyflows.gravitation.label'|trans({}, 'resources') }}</span>
+                </span>
+            </a>
+
+            <a class="diagonal-slice"
+               href="{{ path('resources_energy_flows_cosmic_background_radiation') }}"
+               aria-label="{{ 'front.resources.energyflows.cosmic_background_radiation.title'|trans({}, 'resources') }}"
+               style="--bg: url('{{ asset('images/cbr.jpg') }}')">
+                <span class="slice-content">
+                    <span class="slice-label">{{ 'front.resources.energyflows.cosmic_background_radiation.label'|trans({}, 'resources') }}</span>
+                </span>
+            </a>
+
+            <a class="diagonal-slice"
+               href="{{ path('resources_energy_flows_nuclear_disintegration_fission_and_fusion') }}"
+               aria-label="{{ 'front.resources.energyflows.nuclear_disintegration_fission_and_fusion.title'|trans({}, 'resources') }}"
+               style="--bg: url('{{ asset('images/atomic.jpg') }}')">
+                <span class="slice-content">
+                    <span class="slice-label">{{ 'front.resources.energyflows.nuclear_disintegration_fission_and_fusion.label'|trans({}, 'resources') }}</span>
+                </span>
+            </a>
+
+            <a class="diagonal-slice"
+               href="{{ path('resources_energy_flows_star_radiation') }}"
+               aria-label="{{ 'front.resources.energyflows.star_radiation.title'|trans({}, 'resources') }}"
+               style="--bg: url('{{ asset('images/star.jpg') }}')">
+                <span class="slice-content">
+                    <span class="slice-label">{{ 'front.resources.energyflows.star_radiation.label'|trans({}, 'resources') }}</span>
+                </span>
+            </a>
+
+            <a class="diagonal-slice"
+               href="{{ path('resources_energy_flows_surface_geothermal') }}"
+               aria-label="{{ 'front.resources.energyflows.surface_geothermal.title'|trans({}, 'resources') }}"
+               style="--bg: url('{{ asset('images/geothermal.jpg') }}')">
+                <span class="slice-content">
+                    <span class="slice-label">{{ 'front.resources.energyflows.surface_geothermal.label'|trans({}, 'resources') }}</span>
+                </span>
+            </a>
+        </nav>
+    </section>
 {% endblock %}

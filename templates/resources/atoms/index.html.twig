@@ -18,8 +18,11 @@
             {% if atom.period != currentPeriod %}
                 {% if currentPeriod != -1 %}
                     </div>
+                    </div>
                 {% endif %}
-                <h2 class="period-title">{{ 'resources.period'|trans({'{period}': atom.period}, 'resources') }}</h2>
+                <div class="text-bg">
+                <h2 class="period-title">{{ 'resources.period'|trans({'{period}': atom.period}, 'resources')|raw }}</h2>
+                <hr>
                 <div class="period-grid" role="list">
                 {% set currentPeriod = atom.period %}
             {% endif %}

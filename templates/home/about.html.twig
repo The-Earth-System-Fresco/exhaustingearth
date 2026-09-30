@@ -1,4 +1,29 @@
 {% extends 'front_layout.html.twig' %}
 
 {% block body %}
+    <div class="text-bg">
+        <h2>{{ 'about.collaborate.title'|trans() }}</h2>
+        <hr>
+        <p>
+            {{ 'about.collaborate.text1'|trans()|raw|nl2br }}
+        </p>
+        <p>
+            <img height="20px" class="inline-block align-[center] mr-3" src="{{ asset('images/cc-logo.png') }}" alt="Creative Commons CC-BY-SA">
+            {{ 'about.collaborate.text2'|trans()|raw|nl2br }}
+        </p>
+        <p>
+            <img height="20px" class="inline-block align-[center] mr-3" src="{{ asset('images/github-logo.webp') }}" alt="GitHub">
+            {{ 'about.collaborate.text3'|trans()|raw|nl2br }}
+        </p>
+    </div>
+    <div class="text-bg mt-6">
+        <h2>{{ 'about.usageandsources.title'|trans() }}</h2>
+        <hr>
+        <p>
+            {{ 'about.usageandsources.text1'|trans()|raw|nl2br }}
+        </p>
+        <p>
+            {{ 'about.usageandsources.text2'|trans()|raw|nl2br }}
+        </p>
+    </div>
 {% endblock %}

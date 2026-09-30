@@ -24,18 +24,18 @@
         "symfony/security-bundle": "8.1.*",
         "symfony/translation": "8.1.*",
         "symfony/twig-bundle": "8.1.*",
-        "symfony/ux-icons": "^3.4",
-        "symfony/ux-turbo": "^3.4",
+        "symfony/ux-icons": "^3.5.1",
+        "symfony/ux-turbo": "^3.5.1",
         "symfony/yaml": "8.1.*",
         "symfonycasts/tailwind-bundle": "^1.0",
         "twig/cache-extra": "^3.28.0",
-        "twig/extra-bundle": "^3.24.0",
-        "twig/intl-extra": "^3.26.0",
+        "twig/extra-bundle": "^3.29.0",
+        "twig/intl-extra": "^3.29.0",
         "twig/string-extra": "^3.24.0",
-        "twig/twig": "^3.28.0"
+        "twig/twig": "^3.29.0"
     },
     "require-dev": {
-        "friendsofphp/php-cs-fixer": "^3.95.25",
+        "friendsofphp/php-cs-fixer": "^3.95.27",
         "phpstan/extension-installer": "^1.4.3",
         "phpstan/phpstan": "^2.2.14",
         "phpstan/phpstan-symfony": "^2.0.20",
@@ -46,7 +46,7 @@
         "symfony/maker-bundle": "^1.68.0",
         "symfony/stopwatch": "8.1.*",
         "symfony/web-profiler-bundle": "8.1.*",
-        "vimeo/psalm": "^6.17.2"
+        "vimeo/psalm": "^6.18.0"
     },
     "config": {
         "allow-plugins": {

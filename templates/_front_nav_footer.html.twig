@@ -1,27 +1,27 @@
 <nav>
     <ul class="menu-{{ zone|default('header') }} justify-evenly items-stretch flex-wrap">
         <li class="first home-link">
-            <a tabindex="0" href="{{ url('home') }}" title="{{ 'front.nav.home.title'|trans }}">{{ 'front.nav.home.label'|trans }}</a>
+            <a tabindex="0" href="{{ url('home') }}" title="{{ 'front.nav.home.title'|trans }}"><span>{{ 'front.nav.home.label'|trans }}</span></a>
         </li>
         <li>
-            <a href="{{ url('legal') }}" title="{{ 'front.nav.legal.title'|trans }}">{{ 'front.nav.legal.label'|trans }}</a>
+            <a href="{{ url('legal') }}" title="{{ 'front.nav.legal.title'|trans }}"><span>{{ 'front.nav.legal.label'|trans }}</span></a>
         </li>
         <li>
-            <a target="_blank" href="https://www.stockholmresilience.org/research/planetary-boundaries.html" title="Stockholm Resilience Center">Stockholm Resilience Center</a>
+            <a target="_blank" href="https://www.stockholmresilience.org/research/planetary-boundaries.html" title="Stockholm Resilience Center"><span>Stockholm Resilience Center</span></a>
         </li>
         <li>
             <a target="_blank" href="https://www.theearthsystemfresco.org/" title="The Earth System Fresco">
-                <img src="{{ asset('images/logo-tesf-small.png') }}" alt="The Earth System Fresco"/> The Earth System Fresco
+                <img src="{{ asset('images/logo-tesf-small.png') }}" alt="The Earth System Fresco"/> <span>The Earth System Fresco</span>
             </a>
         </li>
         <li>
             <a target="_blank" href="https://discord.com/invite/uRNsxj7TBT" title="The Earth System Fresco Discord">
-                <img src="{{ asset('images/discord-logo.png') }}" alt="The Earth System Fresco Discord"/> The Earth System Fresco Discord
+                <img src="{{ asset('images/discord-logo.png') }}" alt="The Earth System Fresco Discord"/> <span>The Earth System Fresco Discord</span>
             </a>
         </li>
         <li>
             <a target="_blank" href="https://workshops.theearthsystemfresco.org" title="{{ 'front.nav.workshops.title'|trans }}">
-                📝 {{ 'front.nav.workshops.label'|trans }}
+                📝 <span>{{ 'front.nav.workshops.label'|trans }}</span>
             </a>
         </li>
     </ul>

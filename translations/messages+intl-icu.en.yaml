@@ -40,7 +40,7 @@ front:
             label: 'Home'
         index:
             title: 'State of the Earth — Systemic Constants and Variables, Resource Depletion, and Pollution Generation'
-            label: '📉 State of the Earth'
+            label: 'State of the Earth'
         about:
             title: 'More info about this website'
             label: 'About/Methodology'
@@ -113,3 +113,14 @@ front:
         state:
             label: 'State of the Earth'
             title: 'State of the Earth'
+about:
+    collaborate:
+        title: 'Getting involved'
+        text1: 'This website, as much as most of the workshop, is open to collaboration.'
+        text2: 'The contents are published under Creative Commons license (CC-BY-SA 4.0) and can be freely reused and adapted.'
+        text3: 'The whole source is available on GitHub: <a title="Github Repository (opens in a new window)" href="https://github.com/The-Earth-System-Fresco" target="_blank" rel="noopener">https://github.com/The-Earth-System-Fresco</a>.'
+    usageandsources:
+        title: 'Usage and Sources'
+        text1: 'The contents of this website comes from various, reliable, external sources. None of them are subject to be claimed as intellectual property of the authors.'
+        text2: 'The images and videos featured on this website are licensed under <a href="https://pixabay.com/service/license-summary/" target="_blank" rel="noopener" title="Pixabay (opens in a new window)">Pixabay licence</a>, mostly. The rest is CC-BY-SA 4.0.'
+

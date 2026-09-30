@@ -23,7 +23,7 @@ resources:
         average: 'Average Reliability'
         high: 'High Reliability'
         low: 'Low Reliability'
-    period: 'Period {period}'
+    period: 'Period <span class="chip-teal px-2 py-1">{period}</span>'
     atoms:
         intro1: 'This is the whole Mendeleev Table of Elements, as we know it today.'
         intro2: 'It''s a table of all the elements in the periodic table, arranged by period for readability.'
@@ -34,3 +34,22 @@ front:
         intro1: 'There could be many ways to divide physics into parts and supbarts. We made the choice as follows:'
         intro2: 'The physical universe can be described in terms of fields, particles, interactions, and energy; energy is a fundamental property of physical states and plays a role at every level of matter''s structure.'
         intro3: 'As as consequence, we have divided the universe into four fields: energy flows (understood as the movement of energy from one place to another), atoms (as pivot base bricks for building higher-level structures), inorganic compounds and minerals (the building blocks of our activities), and organic compounds and biological molecules (the building blocks of life).'
+        energyflows:
+            intro1: 'Explore Energy Flows: choose a topic to get started.'
+            title: 'Energy Flows'
+            label: 'Energy Flows'
+            gravitation:
+                title: 'Gravitation'
+                label: 'Gravitation'
+            cosmic_background_radiation:
+                title: 'Cosmic Background Radiation'
+                label: 'Cosmic Background Radiation'
+            nuclear_disintegration_fission_and_fusion:
+                title: 'Nuclear Disintegration Fission and Fusion'
+                label: 'Nuclear Disintegration Fission and Fusion'
+            star_radiation:
+                title: 'Star Radiation'
+                label: 'Star Radiation'
+            surface_geothermal:
+                title: 'Surface Geothermal'
+                label: 'Surface Geothermal'
